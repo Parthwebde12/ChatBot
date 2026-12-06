@@ -1,0 +1,18 @@
+[
+  {
+    "id": "pattaya-gallery",
+    "experienceId": "pattaya-sea-view-tandem",
+    "type": "gallery",
+    "title": "Sea View Tandem Skydive – Pattaya",
+    "items": [],
+    "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
+  },
+  {
+    "id": "homepage-memories",
+    "experienceId": null,
+    "type": "gallery",
+    "title": "From the plane door",
+    "items": [],
+    "sourceUrl": "https://greedyadventures.com/"
+  }
+]

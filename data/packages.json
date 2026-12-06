@@ -1,0 +1,42 @@
+[
+  {
+    "id": "pattaya-eco",
+    "experienceId": "pattaya-sea-view-tandem",
+    "name": "ECO",
+    "description": "The standard tandem skydive with an instructor over the Gulf of Thailand. No video.",
+    "price": "฿9,500 per person",
+    "inclusions": ["Tandem jump from 13,000 feet", "Certificate", "Insurance"],
+    "photoUrl": null,
+    "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
+  },
+  {
+    "id": "pattaya-deluxe",
+    "experienceId": "pattaya-sea-view-tandem",
+    "name": "Deluxe",
+    "description": "The tandem skydive experience with handycam video coverage.",
+    "price": "฿12,500 per person",
+    "inclusions": ["Tandem jump from 13,000 feet", "Handycam video", "Certificate", "Insurance"],
+    "photoUrl": null,
+    "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
+  },
+  {
+    "id": "pattaya-vip",
+    "experienceId": "pattaya-sea-view-tandem",
+    "name": "VIP",
+    "description": "Tandem skydive with handycam and personal-cameraman coverage, photos and edited video.",
+    "price": "฿14,000 per person",
+    "inclusions": ["Tandem jump from 13,000 feet", "Handycam video", "Video from the cameraman", "Photos and Edited Video", "Personal cameraman", "Certificate", "Insurance"],
+    "photoUrl": null,
+    "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
+  },
+  {
+    "id": "pattaya-double-cameraman",
+    "experienceId": "pattaya-sea-view-tandem",
+    "name": "Double Cameraman",
+    "description": "Tandem skydive with two personal cameramen filming from different angles, plus handycam video, photos and edited video.",
+    "price": "฿20,000 per person",
+    "inclusions": ["Tandem jump from 13,000 feet", "Handycam video", "Two personal cameramen", "Video from both cameramen", "Photos and Edited Video", "Certificate", "Insurance"],
+    "photoUrl": null,
+    "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
+  }
+]

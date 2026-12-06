@@ -1,0 +1,23 @@
+[
+  {
+    "id": "pattaya-location",
+    "experienceId": "pattaya-sea-view-tandem",
+    "question": "Where does the activity take place?",
+    "answer": "The experience takes place with Dropzone Thailand in the Pattaya / Rayong area of Thailand.",
+    "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
+  },
+  {
+    "id": "pattaya-package-choice",
+    "experienceId": "pattaya-sea-view-tandem",
+    "question": "Which package should I choose?",
+    "answer": "Choose ECO for the tandem jump and certificate, Deluxe to add handycam video, or VIP for handycam and personal-cameraman video, photos and an edited video.",
+    "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
+  },
+  {
+    "id": "pattaya-bangkok-pickup",
+    "experienceId": "pattaya-sea-view-tandem",
+    "question": "Is Bangkok pickup available?",
+    "answer": "Bangkok pickup can be requested. Dropzone Thailand will contact you to confirm transfer arrangements and quote the additional cost.",
+    "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
+  }
+]

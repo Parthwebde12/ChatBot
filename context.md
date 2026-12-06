@@ -7,8 +7,11 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 ## Current state
 
 - The repository is a fresh Next.js 16 / React 19 / TypeScript scaffold.
-- No Greedy Adventures content snapshot exists yet, so no package, price, safety, or policy information can be shown or answered.
+- The first content research pass has identified official pages for Pattaya packages, the homepage, pricing, and other destinations. Source URLs are being curated into the initial local snapshot.
 - No chat SDK, model provider, database, booking API, or deployment is configured.
+- Day 1 Task 1 complete: added sourced Pattaya package, FAQ, policy, media, and contact JSON records. All five files parse and all 12 records include a source URL. Package/media image URLs are `null`/empty because the page did not expose stable direct image URLs in the reviewed text.
+- The immediate build target is the Day 1 chat foundation: sourced data, Greedy Adventures homepage/theme, then an interactive static widget shell.
+- Dependency check: Vercel AI SDK (`ai`, `@ai-sdk/*`) is not installed. `npm install` was attempted but did not return completion output.
 - `AGENTS.md` is the governing project brief. It requires local site data as the only source of truth, explicit booking confirmation, a native-looking accessible UI, small commits, and an honest `ai-log/`.
 
 ## Decisions already made
@@ -27,4 +30,4 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 
 ## Remaining work
 
-See `plan.md` for the three-day delivery sequence. The immediate next task is to collect and normalize site-owned content before building the chat experience.
+See `plan.md` for the three-day delivery sequence. Next: Day 1 Task 2 (theme and homepage), then Task 3 (interactive static chat shell).
