@@ -76,6 +76,25 @@ function CloseIcon() {
   );
 }
 
+function SendIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="chat-send-icon"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <path
+        d="M12 19V5m-6 6 6-6 6 6"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
+
 const welcomeMessage = {
   id: "welcome",
   role: "assistant" as const,
@@ -87,7 +106,11 @@ const welcomeMessage = {
   ],
 };
 
-export default function ChatWidget() {
+export default function ChatWidget({
+  showHeroPrompt = true,
+}: {
+  showHeroPrompt?: boolean;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [selectedPackage, setSelectedPackage] = useState<
@@ -96,6 +119,7 @@ export default function ChatWidget() {
   const panelRef = useRef<HTMLElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLTextAreaElement>(null);
   const { messages, sendMessage, status, error, regenerate } = useChat<ChatMessage>({
     messages: [welcomeMessage],
     transport: new DefaultChatTransport({ api: "/api/chat" }),
@@ -104,7 +128,9 @@ export default function ChatWidget() {
 
   useEffect(() => {
     if (isOpen) {
-      panelRef.current?.querySelector<HTMLInputElement>("#chat-message")?.focus();
+      panelRef.current
+        ?.querySelector<HTMLTextAreaElement>("#chat-message")
+        ?.focus();
     } else {
       launcherRef.current?.focus();
     }
@@ -124,6 +150,9 @@ export default function ChatWidget() {
 
     void sendMessage({ text });
     setDraft("");
+    if (composerRef.current) {
+      composerRef.current.style.height = "";
+    }
   }
 
   function choosePackage(
@@ -145,9 +174,27 @@ export default function ChatWidget() {
 
   return (
     <div className="chat-controls">
+      {showHeroPrompt && (
+        <section aria-labelledby="chat-invite-title" className="chat-invite">
+          <p className="eyebrow">Your first jump</p>
+          <h2 id="chat-invite-title">Questions? Ask us.</h2>
+          <p>Compare packages, see what&apos;s included, and take your time.</p>
+          <button
+            aria-controls="chat-panel"
+            aria-expanded={isOpen}
+            className="button chat-invite-action"
+            onClick={() => setIsOpen(true)}
+            ref={launcherRef}
+            type="button"
+          >
+            Start a conversation
+          </button>
+        </section>
+      )}
       <a
         className="chat-human-link"
         href="https://greedyadventures.com/#contact"
+        hidden={isOpen}
         target="_blank"
         rel="noreferrer"
       >
@@ -162,9 +209,14 @@ export default function ChatWidget() {
         ref={panelRef}
       >
         <header className="chat-header">
-          <div>
-            <p className="eyebrow">Greedy Adventures assistant</p>
-            <p className="chat-header-caption">Here for your first jump</p>
+          <div className="chat-header-brand">
+            <span className="chat-header-icon">
+              <AssistantIcon />
+            </span>
+            <div>
+              <p className="eyebrow">Greedy Adventures assistant</p>
+              <p className="chat-header-caption">Here for your first jump</p>
+            </div>
           </div>
           <button
             aria-label="Close chat"
@@ -172,7 +224,7 @@ export default function ChatWidget() {
             onClick={() => setIsOpen(false)}
             type="button"
           >
-            Close
+            <CloseIcon />
           </button>
         </header>
 
@@ -181,22 +233,6 @@ export default function ChatWidget() {
             <div className="chat-message-group" key={message.id}>
               {message.parts.map((part, index) => {
                 if (part.type === "text") {
-                  if (message.role === "assistant") {
-                    return (
-                      <div
-                        className="chat-assistant-message"
-                        key={`${message.id}-text-${index}`}
-                      >
-                        <span className="chat-assistant-avatar">
-                          <AssistantIcon />
-                        </span>
-                        <p className="chat-message chat-message-assistant">
-                          {part.text}
-                        </p>
-                      </div>
-                    );
-                  }
-
                   return (
                     <p
                       className={`chat-message chat-message-${message.role}`}
@@ -320,35 +356,70 @@ export default function ChatWidget() {
           <label className="visually-hidden" htmlFor="chat-message">
             Your message
           </label>
-          <input
-            autoComplete="off"
-            id="chat-message"
-            maxLength={4_000}
-            onChange={(event) => setDraft(event.target.value)}
-            placeholder="Ask about your first jump"
-            value={draft}
-          />
-          <button
-            className="button chat-send"
-            disabled={isBusy || !draft.trim()}
-            type="submit"
-          >
-            Send
-          </button>
+          <div className="chat-composer-field">
+            <textarea
+              autoComplete="off"
+              id="chat-message"
+              maxLength={4_000}
+              onChange={(event) => {
+                const textarea = event.currentTarget;
+                textarea.style.height = "auto";
+                textarea.style.height = `${Math.min(textarea.scrollHeight, 160)}px`;
+                setDraft(textarea.value);
+              }}
+              onKeyDown={(event) => {
+                if (
+                  event.key === "Enter" &&
+                  !event.shiftKey &&
+                  !event.nativeEvent.isComposing
+                ) {
+                  event.preventDefault();
+                  event.currentTarget.form?.requestSubmit();
+                }
+              }}
+              placeholder="Ask anything about your jump"
+              ref={composerRef}
+              rows={1}
+              value={draft}
+            />
+            <button
+              aria-label="Send message"
+              className="button chat-send"
+              disabled={isBusy || !draft.trim()}
+              type="submit"
+            >
+              <SendIcon />
+            </button>
+          </div>
+          <div className="chat-composer-footer">
+            <span className="chat-composer-hint">
+              Enter to send. Shift+Enter for a new line.
+            </span>
+            <a
+              className="chat-panel-human-link"
+              href="https://greedyadventures.com/#contact"
+              rel="noreferrer"
+              target="_blank"
+            >
+              Talk to a human
+            </a>
+          </div>
         </form>
       </section>
 
-      <button
-        aria-controls="chat-panel"
-        aria-expanded={isOpen}
-        className="button chat-launcher"
-        onClick={() => setIsOpen((open) => !open)}
-        ref={launcherRef}
-        type="button"
-      >
-        {isOpen ? <CloseIcon /> : <AssistantIcon />}
-        <span>{isOpen ? "Close chat" : "Chat with us"}</span>
-      </button>
+      {!showHeroPrompt && (
+        <button
+          aria-controls="chat-panel"
+          aria-expanded={isOpen}
+          className="button chat-launcher"
+          onClick={() => setIsOpen((open) => !open)}
+          ref={launcherRef}
+          type="button"
+        >
+          {isOpen ? <CloseIcon /> : <AssistantIcon />}
+          <span>{isOpen ? "Close chat" : "Chat with us"}</span>
+        </button>
+      )}
     </div>
   );
 }

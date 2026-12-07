@@ -39,14 +39,7 @@ export default function Home() {
               Explore the Pattaya jump
             </a>
           </div>
-          <div className="hero-note">
-            <p className="eyebrow">First jump</p>
-            <h2>Nervous? Good. Ask away.</h2>
-            <p>
-              Get to know the jump, compare what is included, and take your
-              time deciding.
-            </p>
-          </div>
+          <ChatWidget showHeroPrompt />
         </section>
 
         <section
@@ -95,7 +88,6 @@ export default function Home() {
         <a href="https://greedyadventures.com/">Greedy Adventures</a>
         <p>Take your time. Ask questions. Choose when you&apos;re ready.</p>
       </footer>
-      <ChatWidget />
     </>
   );
 }

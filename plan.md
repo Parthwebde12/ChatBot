@@ -22,7 +22,7 @@
 ## Day 3 — Quality and handoff
 
 - [ ] **10. Test grounding and adversarial prompts** — `test: cover grounding and booking safety cases`
-- [x] **11. Finish accessibility, mobile, and chat UI polish** — `fix: improve chat accessibility and mobile layout`
+- [x] **11. Finish accessibility, mobile, and ChatGPT-style chat UI** — `fix: improve chat accessibility and mobile layout`
 - [x] **12. Prepare deployment and environment docs** — `docs: add deployment configuration guide`
 - [ ] **13. Complete README and AI handoff log** — `docs: complete project handoff`
 

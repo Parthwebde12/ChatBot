@@ -24,3 +24,6 @@ This is an unedited chronological record of user prompts relevant to the project
 20. `okay npw whats remaining`
 21. `do plan 10 and 11 now`
 22. `okay now do plan 12`
+23. `improve the ui the chatbot should is important`
+24. `do`
+25. `okay check and improve the ui bro its bad one make chatbox like chatgpt one`
