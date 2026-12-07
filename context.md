@@ -13,7 +13,7 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 - Day 2 Task 6: package results render cards with exact local prices, inclusions, and first-party Pattaya imagery; media results render first-party photos and video. Empty media is still omitted rather than replaced.
 - UI polish: the chat launcher and assistant replies now use a consistent, simple assistant icon.
 - Route and data-tool tests, lint, and production build pass. Live OpenRouter streaming has not been tested because no API key is configured.
-- Signed, 15-minute booking proposals validate local package data and booking dates without writing anything. The chat has a date picker and proposal review card; its confirmation action clearly reports that nothing has been saved until Task 9 adds the safe write endpoint and database.
+- Signed, 15-minute booking proposals validate local package data and booking dates. The Confirm action now calls a separate UI-only endpoint, which re-verifies the signature and saves a proposal exactly once to Neon; free-text chat cannot reach the write path.
 - `.env.example` contains placeholders only and is tracked despite the environment-file ignore rule.
 - `AGENTS.md` is the governing project brief: local site data is the only source of truth, bookings require explicit confirmation, the UI must be accessible and native-looking, and changes need small commits and an honest `ai-log/`.
 
@@ -21,7 +21,7 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 
 - Next.js App Router and TypeScript, deployed to Vercel.
 - Vercel AI SDK with OpenRouter free models, configured through environment variables.
-- A simple database only for confirmed bookings.
+- Neon Postgres stores only confirmed bookings, using a unique proposal ID for replay safety.
 - Local JSON under `data/` is the only information the assistant may use.
 - The booking write endpoint is separate from the model: a signed 15-minute proposal must be confirmed by a user action before saving.
 
@@ -33,4 +33,4 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 
 ## Remaining work
 
-See `plan.md` for the shortened three-day delivery sequence. Next: implement Task 9 (save only confirmed bookings). The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.
+See `plan.md` for the shortened three-day delivery sequence. Next: implement Task 10 (grounding and adversarial tests). The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.

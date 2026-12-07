@@ -93,7 +93,6 @@ export default function ChatWidget() {
   const [selectedPackage, setSelectedPackage] = useState<
     Parameters<typeof PackageCard>[0]["packageInfo"] | null
   >(null);
-  const [confirmationMessage, setConfirmationMessage] = useState("");
   const { messages, sendMessage, status, error, regenerate } = useChat<ChatMessage>({
     messages: [welcomeMessage],
     transport: new DefaultChatTransport({ api: "/api/chat" }),
@@ -115,7 +114,6 @@ export default function ChatWidget() {
   function choosePackage(
     packageInfo: Parameters<typeof PackageCard>[0]["packageInfo"],
   ) {
-    setConfirmationMessage("");
     setSelectedPackage(packageInfo);
   }
 
@@ -241,11 +239,16 @@ export default function ChatWidget() {
                         );
                         setSelectedPackage(packageInfo ?? null);
                       }}
-                      onConfirm={() =>
-                        setConfirmationMessage(
-                          "Booking confirmation is being added next. Nothing has been saved.",
-                        )
-                      }
+                      onConfirm={async () => {
+                        const response = await fetch("/api/bookings", {
+                          method: "POST",
+                          headers: { "content-type": "application/json" },
+                          body: JSON.stringify({ proposal }),
+                        });
+                        if (!response.ok) {
+                          throw new Error("Booking confirmation failed.");
+                        }
+                      }}
                       proposal={proposal}
                     />
                   );
@@ -275,11 +278,6 @@ export default function ChatWidget() {
               onSubmit={requestProposal}
               packageInfo={selectedPackage}
             />
-          )}
-          {confirmationMessage && (
-            <p className="chat-error" role="status">
-              {confirmationMessage}
-            </p>
           )}
           {isBusy && (
             <p className="chat-typing" role="status">

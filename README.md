@@ -40,13 +40,13 @@ site; missing imagery is never replaced with stock or generated content.
 Choosing a package opens a mobile-friendly date picker, then creates a signed,
 15-minute booking proposal using only the package and price in local data. The
 review card is clear that it has not saved a booking. Set
-`BOOKING_PROPOSAL_SECRET` to a random value of at least 32 characters before
-enabling proposals.
+`BOOKING_PROPOSAL_SECRET` to a random value of at least 32 characters and
+`DATABASE_URL` to the Neon connection string before enabling confirmations.
 
 ## What's missing
 
-- The review card has a confirmation control, but it cannot save a booking
-  until the safe booking endpoint and database work are added.
+- Neon must be configured with `DATABASE_URL`; without it, confirmation safely
+  fails without saving a booking.
 - Free OpenRouter models can be rate-limited, and the local content snapshot
   can become stale. Payment and live availability are out of scope.
 

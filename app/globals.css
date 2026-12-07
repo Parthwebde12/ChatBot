@@ -516,6 +516,12 @@ h1 {
   font-size: 14px;
 }
 
+.chat-booking-confirmed {
+  margin: 0;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
 .chat-secondary-action {
   justify-self: start;
   padding: 0;

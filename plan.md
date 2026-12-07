@@ -17,7 +17,7 @@
 - [x] **6. Render package and media cards** — `feat: render package and media cards`
 - [x] **7. Add signed booking proposals** — `feat: add signed booking proposals`
 - [x] **8. Add date selection and confirmation UI** — `feat: add booking selection and confirmation card`
-- [ ] **9. Save only confirmed bookings** — `feat: save confirmed bookings safely`
+- [x] **9. Save only confirmed bookings** — `feat: save confirmed bookings safely`
 
 ## Day 3 — Quality and handoff
 
