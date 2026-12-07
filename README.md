@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ChatBot
 
-## Getting Started
+A Next.js App Router project for a Greedy Adventures first-jump assistant.
 
-First, run the development server:
+The current page includes a responsive homepage and an accessible chat widget
+shell. The widget shows messages, typing and error states, and a human handoff
+link, but AI replies are not connected yet.
+
+## Getting started
+
+Install dependencies and start the development server:
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run the available checks:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Project data
 
-To learn more about Next.js, take a look at the following resources:
+`data/` contains the local Greedy Adventures content snapshot. Package names,
+prices, descriptions, and inclusions on the homepage are read from this data.
+Missing photos are not replaced with stock or generated images.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What's missing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- The widget does not yet call a model or return AI-generated answers.
+- Streaming chat, grounding tools, and model resilience are planned next.
+- Booking proposals, explicit booking confirmation, and database storage are
+  not implemented.
 
-## Deploy on Vercel
+The chosen chat stack is the Vercel AI SDK with OpenRouter free models. The
+model ID will be configured through environment variables; the integration
+has not been added yet.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Learn more
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Next.js Learn](https://nextjs.org/learn)
+- [Deploying Next.js on Vercel](https://nextjs.org/docs/app/building-your-application/deploying)

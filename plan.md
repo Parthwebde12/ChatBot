@@ -20,14 +20,14 @@ Deliver a mobile-friendly, grounded Greedy Adventures chat widget on a homepage 
   - Verify every data record has a source URL and no invented values.
   - Commit: `feat: add grounded site content snapshot`
 
-- [ ] **2. Add native theme foundation and homepage copy**
+- [x] **2. Add native theme foundation and homepage copy**
   - Add `styles/tokens.css`, load Fraunces and Source Sans 3 with `next/font`, and replace the starter screen with a responsive homepage copy.
   - Verify with `npm run lint` and responsive keyboard/manual review.
   - Commit: `feat: add Greedy Adventures page foundation`
 
-- [ ] **3. Build an accessible static chat widget**
+- [x] **3. Build an accessible static chat widget**
   - Add a launcher, open/close control, message area, composer, typing state, human-handoff control, and friendly local error state.
-  - Verify `npm run lint` and keyboard focus behavior.
+  - Verify `npm run lint`, `npm run build`, and keyboard focus behavior.
   - Commit: `feat: add accessible chat widget shell`
 
 - [ ] **4. Add typed data access and grounding prompt**
