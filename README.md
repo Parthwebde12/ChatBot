@@ -37,13 +37,14 @@ with a configured key.
 prices, descriptions, and inclusions on the homepage are read from this data.
 Package photos and videos point to assets on the official Greedy Adventures
 site; missing imagery is never replaced with stock or generated content.
-Choosing a package sends that selection to the assistant; it does not save a
-booking.
+Choosing a package can create a signed, 15-minute booking proposal using only
+the package and price in local data; it never saves a booking. Set
+`BOOKING_PROPOSAL_SECRET` to a random value of at least 32 characters before
+enabling proposals.
 
 ## What's missing
 
-- Booking proposals, explicit booking confirmation, and database storage are
-  not implemented.
+- Explicit booking confirmation and database storage are not implemented.
 - Free OpenRouter models can be rate-limited, and the local content snapshot
   can become stale. Payment and live availability are out of scope.
 

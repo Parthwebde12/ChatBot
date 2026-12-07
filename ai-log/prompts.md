@@ -15,3 +15,4 @@ This is an unedited chronological record of user prompts relevant to the project
 11. `shorten plan.md and start ahead`
 12. `shorten plan.md now and start move ahead`
 13. `just imporv the ui first the chat icons shoyld look like ai assitant okay`
+14. `okay read agents.md and plan.md do plan 7 and 8 now`

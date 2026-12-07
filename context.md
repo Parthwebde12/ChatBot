@@ -13,7 +13,7 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 - Day 2 Task 6: package results render cards with exact local prices, inclusions, and first-party Pattaya imagery; media results render first-party photos and video. Empty media is still omitted rather than replaced.
 - UI polish: the chat launcher and assistant replies now use a consistent, simple assistant icon.
 - Route and data-tool tests, lint, and production build pass. Live OpenRouter streaming has not been tested because no API key is configured.
-- Booking proposals, date selection, explicit confirmation, and database storage remain unimplemented.
+- Signed, 15-minute booking proposals validate local package data and booking dates without writing anything. Date selection, explicit confirmation, and database storage remain unimplemented.
 - `.env.example` contains placeholders only and is tracked despite the environment-file ignore rule.
 - `AGENTS.md` is the governing project brief: local site data is the only source of truth, bookings require explicit confirmation, the UI must be accessible and native-looking, and changes need small commits and an honest `ai-log/`.
 
@@ -33,4 +33,4 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 
 ## Remaining work
 
-See `plan.md` for the shortened three-day delivery sequence. Next: implement Task 7 (signed booking proposals). The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.
+See `plan.md` for the shortened three-day delivery sequence. Next: implement Task 8 (date selection and confirmation UI). The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.

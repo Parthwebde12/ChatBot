@@ -15,7 +15,7 @@
 ## Day 2 — Cards and booking
 
 - [x] **6. Render package and media cards** — `feat: render package and media cards`
-- [ ] **7. Add signed booking proposals** — `feat: add signed booking proposals`
+- [x] **7. Add signed booking proposals** — `feat: add signed booking proposals`
 - [ ] **8. Add date selection and confirmation UI** — `feat: add booking selection and confirmation card`
 - [ ] **9. Save only confirmed bookings** — `feat: save confirmed bookings safely`
 

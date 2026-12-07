@@ -6,6 +6,7 @@ import { getMedia } from "./get-media.ts";
 import { getPackage } from "./get-package.ts";
 import { getPolicy } from "./get-policy.ts";
 import { listPackages } from "./list-packages.ts";
+import { proposeBooking, verifyBookingProposal } from "./propose-booking.ts";
 import { requestHuman } from "./request-human.ts";
 
 describe("grounded data tools", () => {
@@ -71,5 +72,70 @@ describe("grounded data tools", () => {
       assert.equal(result.channels[0].label, "Request a call back");
     }
     assert.throws(() => requestHuman({ message: "please call me" }), ZodError);
+  });
+});
+
+describe("signed booking proposals", () => {
+  const originalSecret = process.env.BOOKING_PROPOSAL_SECRET;
+
+  function restoreSecret() {
+    if (originalSecret === undefined) {
+      delete process.env.BOOKING_PROPOSAL_SECRET;
+    } else {
+      process.env.BOOKING_PROPOSAL_SECRET = originalSecret;
+    }
+  }
+
+  it("signs a sourced package and date without saving a booking", () => {
+    process.env.BOOKING_PROPOSAL_SECRET = "a-secure-test-secret-with-at-least-32-characters";
+    const now = new Date("2026-12-07T12:00:00.000Z");
+    const result = proposeBooking(
+      { packageId: "pattaya-eco", date: "2026-12-12" },
+      now,
+    );
+
+    assert.equal(result.found, true);
+    if (result.found) {
+      assert.equal(result.proposal.payload.price, "฿9,500 per person");
+      assert.equal(result.proposal.payload.expiresAt, "2026-12-07T12:15:00.000Z");
+      assert.deepEqual(verifyBookingProposal(result.proposal, now), {
+        valid: true,
+        proposal: result.proposal,
+      });
+    }
+    restoreSecret();
+  });
+
+  it("refuses unknown, past, expired, and tampered proposals", () => {
+    process.env.BOOKING_PROPOSAL_SECRET = "a-secure-test-secret-with-at-least-32-characters";
+    const now = new Date("2026-12-07T12:00:00.000Z");
+    assert.deepEqual(
+      proposeBooking({ packageId: "unknown", date: "2026-12-12" }, now),
+      { found: false },
+    );
+    assert.deepEqual(
+      proposeBooking({ packageId: "pattaya-eco", date: "2026-12-06" }, now),
+      { found: false, reason: "date-unavailable" },
+    );
+
+    const result = proposeBooking(
+      { packageId: "pattaya-eco", date: "2026-12-12" },
+      now,
+    );
+    assert.equal(result.found, true);
+    if (result.found) {
+      assert.deepEqual(
+        verifyBookingProposal(result.proposal, new Date("2026-12-07T12:15:00.000Z")),
+        { valid: false },
+      );
+      assert.deepEqual(
+        verifyBookingProposal(
+          { ...result.proposal, signature: `${result.proposal.signature.slice(0, -1)}x` },
+          now,
+        ),
+        { valid: false },
+      );
+    }
+    restoreSecret();
   });
 });

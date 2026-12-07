@@ -4,6 +4,7 @@ import { getMedia, getMediaInputSchema } from "./get-media.ts";
 import { getPackage, getPackageInputSchema } from "./get-package.ts";
 import { getPolicy, getPolicyInputSchema } from "./get-policy.ts";
 import { listPackages, listPackagesInputSchema } from "./list-packages.ts";
+import { proposeBooking, proposeBookingInputSchema } from "./propose-booking.ts";
 import { requestHuman, requestHumanInputSchema } from "./request-human.ts";
 
 export const chatTools = {
@@ -33,6 +34,12 @@ export const chatTools = {
       "Read available local photos or videos. Return not-found when none are recorded.",
     inputSchema: getMediaInputSchema,
     execute: getMedia,
+  }),
+  proposeBooking: tool({
+    description:
+      "Create a non-binding, signed 15-minute booking proposal for a selected local package and date. It never saves a booking.",
+    inputSchema: proposeBookingInputSchema,
+    execute: (input) => proposeBooking(input),
   }),
   requestHuman: tool({
     description:
