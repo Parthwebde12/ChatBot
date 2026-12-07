@@ -10,6 +10,9 @@ import {
 import { useState } from "react";
 import type { FormEvent } from "react";
 import type { chatTools } from "../lib/tools/ai-tools.ts";
+import packages from "../data/packages.json";
+import BookingConfirmationCard from "./booking-confirmation-card";
+import BookingDateCard from "./booking-date-card";
 import MediaCard from "./media-card";
 import PackageCard from "./package-card";
 
@@ -87,6 +90,10 @@ const welcomeMessage = {
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [draft, setDraft] = useState("");
+  const [selectedPackage, setSelectedPackage] = useState<
+    Parameters<typeof PackageCard>[0]["packageInfo"] | null
+  >(null);
+  const [confirmationMessage, setConfirmationMessage] = useState("");
   const { messages, sendMessage, status, error, regenerate } = useChat<ChatMessage>({
     messages: [welcomeMessage],
     transport: new DefaultChatTransport({ api: "/api/chat" }),
@@ -103,6 +110,24 @@ export default function ChatWidget() {
 
     void sendMessage({ text });
     setDraft("");
+  }
+
+  function choosePackage(
+    packageInfo: Parameters<typeof PackageCard>[0]["packageInfo"],
+  ) {
+    setConfirmationMessage("");
+    setSelectedPackage(packageInfo);
+  }
+
+  function requestProposal(date: string) {
+    if (!selectedPackage || isBusy) {
+      return;
+    }
+
+    void sendMessage({
+      text: `Please prepare a booking proposal for package ID ${selectedPackage.id} on ${date}.`,
+    });
+    setSelectedPackage(null);
   }
 
   return (
@@ -178,11 +203,7 @@ export default function ChatWidget() {
                       {part.output.packages.map((packageInfo) => (
                         <PackageCard
                           key={packageInfo.id}
-                          onChoose={() =>
-                            void sendMessage({
-                              text: `I'd like to choose the ${packageInfo.name} package.`,
-                            })
-                          }
+                          onChoose={() => choosePackage(packageInfo)}
                           packageInfo={packageInfo}
                         />
                       ))}
@@ -199,12 +220,33 @@ export default function ChatWidget() {
                   return (
                     <PackageCard
                       key={part.toolCallId}
-                      onChoose={() =>
-                        void sendMessage({
-                          text: `I'd like to choose the ${packageInfo.name} package.`,
-                        })
-                      }
+                      onChoose={() => choosePackage(packageInfo)}
                       packageInfo={packageInfo}
+                    />
+                  );
+                }
+
+                if (
+                  part.type === "tool-proposeBooking" &&
+                  part.state === "output-available" &&
+                  part.output.found
+                ) {
+                  const proposal = part.output.proposal;
+                  return (
+                    <BookingConfirmationCard
+                      key={part.toolCallId}
+                      onChange={() => {
+                        const packageInfo = packages.find(
+                          (item) => item.id === proposal.payload.packageId,
+                        );
+                        setSelectedPackage(packageInfo ?? null);
+                      }}
+                      onConfirm={() =>
+                        setConfirmationMessage(
+                          "Booking confirmation is being added next. Nothing has been saved.",
+                        )
+                      }
+                      proposal={proposal}
                     />
                   );
                 }
@@ -227,6 +269,18 @@ export default function ChatWidget() {
               })}
             </div>
           ))}
+          {selectedPackage && (
+            <BookingDateCard
+              onCancel={() => setSelectedPackage(null)}
+              onSubmit={requestProposal}
+              packageInfo={selectedPackage}
+            />
+          )}
+          {confirmationMessage && (
+            <p className="chat-error" role="status">
+              {confirmationMessage}
+            </p>
+          )}
           {isBusy && (
             <p className="chat-typing" role="status">
               Greedy Adventures assistant is typing...
