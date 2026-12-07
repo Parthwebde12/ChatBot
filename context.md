@@ -34,3 +34,5 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 ## Remaining work
 
 Day 3 Task 11 is complete: chat usability now includes focus management, message auto-scroll, safe-area-aware mobile sizing, and scroll containment. Task 10 remains in progress because the prompt-injection test mock needs fixing. The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.
+
+Day 3 Task 12 is complete: `DEPLOYMENT.md` documents required environment variables, Neon setup and isolation, local checks, and Vercel Preview/Production release steps. Task 10 remains the next code task; Task 13 remains the handoff task.

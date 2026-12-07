@@ -28,8 +28,9 @@ npm run build
 Copy `.env.example` to `.env.local` and set an OpenRouter API key plus two free
 model IDs ending in `:free` (or use `openrouter/free`). The route validates
 configuration, allows one free-model fallback, and returns a friendly error if
-the provider is unavailable. Live provider streaming still needs to be checked
-with a configured key.
+the provider is unavailable. Set `BOOKING_PROPOSAL_SECRET` and `DATABASE_URL`
+to enable confirmed booking storage. See [Deployment and environment setup](DEPLOYMENT.md)
+for local, Vercel, and Neon configuration.
 
 ## Project data
 
@@ -47,6 +48,8 @@ review card is clear that it has not saved a booking. Set
 
 - Neon must be configured with `DATABASE_URL`; without it, confirmation safely
   fails without saving a booking.
+- The prompt-injection regression test needs its mock request-body capture fixed
+  before the test suite can serve as a release gate.
 - Free OpenRouter models can be rate-limited, and the local content snapshot
   can become stale. Payment and live availability are out of scope.
 

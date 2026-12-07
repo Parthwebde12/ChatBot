@@ -23,3 +23,4 @@ This is an unedited chronological record of user prompts relevant to the project
 19. `test and run it`
 20. `okay npw whats remaining`
 21. `do plan 10 and 11 now`
+22. `okay now do plan 12`

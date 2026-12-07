@@ -23,7 +23,7 @@
 
 - [ ] **10. Test grounding and adversarial prompts** — `test: cover grounding and booking safety cases`
 - [x] **11. Finish accessibility, mobile, and chat UI polish** — `fix: improve chat accessibility and mobile layout`
-- [ ] **12. Prepare deployment and environment docs** — `docs: add deployment configuration guide`
+- [x] **12. Prepare deployment and environment docs** — `docs: add deployment configuration guide`
 - [ ] **13. Complete README and AI handoff log** — `docs: complete project handoff`
 
 **Pending approvals:** Choose a database before Task 9; get approval before paid services or deployment costs. Live OpenRouter streaming still needs credentials.
