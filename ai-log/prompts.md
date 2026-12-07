@@ -14,3 +14,4 @@ This is an unedited chronological record of user prompts relevant to the project
 10. `what ar eyou doing share with me`
 11. `shorten plan.md and start ahead`
 12. `shorten plan.md now and start move ahead`
+13. `just imporv the ui first the chat icons shoyld look like ai assitant okay`

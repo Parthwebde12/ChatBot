@@ -343,6 +343,30 @@ h1 {
   gap: 12px;
 }
 
+.chat-assistant-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.chat-assistant-avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.chat-assistant-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
 .chat-message {
   width: fit-content;
   max-width: 90%;
@@ -528,6 +552,10 @@ h1 {
 }
 
 .chat-launcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   min-width: 144px;
   cursor: pointer;
 }

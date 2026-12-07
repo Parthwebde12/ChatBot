@@ -19,6 +19,60 @@ type ChatMessage = UIMessage<
   InferUITools<typeof chatTools>
 >;
 
+function AssistantIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="chat-assistant-icon"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <path
+        d="M12 4v2m-7 5H3m18 0h-2"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.7"
+      />
+      <circle cx="12" cy="3" r="1" fill="currentColor" />
+      <rect
+        x="5"
+        y="6"
+        width="14"
+        height="14"
+        rx="4"
+        stroke="currentColor"
+        strokeWidth="1.7"
+      />
+      <circle cx="9.5" cy="12" r="1" fill="currentColor" />
+      <circle cx="14.5" cy="12" r="1" fill="currentColor" />
+      <path
+        d="M9 16h6"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.7"
+      />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="chat-assistant-icon"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <path
+        d="m6 6 12 12M18 6 6 18"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.8"
+      />
+    </svg>
+  );
+}
+
 const welcomeMessage = {
   id: "welcome",
   role: "assistant" as const,
@@ -88,6 +142,22 @@ export default function ChatWidget() {
             <div className="chat-message-group" key={message.id}>
               {message.parts.map((part, index) => {
                 if (part.type === "text") {
+                  if (message.role === "assistant") {
+                    return (
+                      <div
+                        className="chat-assistant-message"
+                        key={`${message.id}-text-${index}`}
+                      >
+                        <span className="chat-assistant-avatar">
+                          <AssistantIcon />
+                        </span>
+                        <p className="chat-message chat-message-assistant">
+                          {part.text}
+                        </p>
+                      </div>
+                    );
+                  }
+
                   return (
                     <p
                       className={`chat-message chat-message-${message.role}`}
@@ -207,7 +277,8 @@ export default function ChatWidget() {
         onClick={() => setIsOpen((open) => !open)}
         type="button"
       >
-        {isOpen ? "Close chat" : "Chat with us"}
+        {isOpen ? <CloseIcon /> : <AssistantIcon />}
+        <span>{isOpen ? "Close chat" : "Chat with us"}</span>
       </button>
     </div>
   );

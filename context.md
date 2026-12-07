@@ -11,6 +11,7 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 - Day 1 Tasks 2–4: the responsive homepage, accessible chat shell, Zod-validated local data tools, and strict grounding prompt are in place.
 - Day 1 Task 5 implementation: the chat widget streams through the Vercel AI SDK and OpenRouter. The route validates user messages, exposes only local data tools, limits model IDs to free models, and configures a fallback, retry, timeout, and friendly failures.
 - Day 2 Task 6: package results render cards with exact local prices, inclusions, and first-party Pattaya imagery; media results render first-party photos and video. Empty media is still omitted rather than replaced.
+- UI polish: the chat launcher and assistant replies now use a consistent, simple assistant icon.
 - Route and data-tool tests, lint, and production build pass. Live OpenRouter streaming has not been tested because no API key is configured.
 - Booking proposals, date selection, explicit confirmation, and database storage remain unimplemented.
 - `.env.example` contains placeholders only and is tracked despite the environment-file ignore rule.
