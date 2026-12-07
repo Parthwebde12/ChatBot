@@ -20,6 +20,7 @@ Open [http://localhost:3000](http://localhost:3000).
 Run the available checks:
 
 ```bash
+node --test lib\tools\tools.test.ts
 npm run lint
 npm run build
 ```
@@ -33,7 +34,9 @@ Missing photos are not replaced with stock or generated images.
 ## What's missing
 
 - The widget does not yet call a model or return AI-generated answers.
-- Streaming chat, grounding tools, and model resilience are planned next.
+- Zod-validated tools in `lib/tools/` expose local package, FAQ, policy, media,
+  and contact data; `lib/prompts/system.ts` defines the grounding rules.
+- Streaming chat, model integration, and model resilience are planned next.
 - Booking proposals, explicit booking confirmation, and database storage are
   not implemented.
 

@@ -1,0 +1,63 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { ZodError } from "zod";
+import { getFaq } from "./get-faq.ts";
+import { getMedia } from "./get-media.ts";
+import { getPackage } from "./get-package.ts";
+import { getPolicy } from "./get-policy.ts";
+import { listPackages } from "./list-packages.ts";
+import { requestHuman } from "./request-human.ts";
+
+describe("grounded data tools", () => {
+  it("returns locally sourced packages and exact prices", () => {
+    const result = listPackages({});
+
+    assert.equal(result.found, true);
+    if (result.found) {
+      assert.equal(result.packages.length, 4);
+      assert.equal(result.packages[0].price, "฿9,500 per person");
+    }
+  });
+
+  it("returns not-found for an unknown package", () => {
+    assert.deepEqual(getPackage({ id: "unknown-package" }), { found: false });
+  });
+
+  it("rejects malformed or unexpected package tool input", () => {
+    assert.throws(() => getPackage({ id: "" }), ZodError);
+    assert.throws(() => listPackages({ unsupported: true }), ZodError);
+  });
+
+  it("returns matching FAQ and policy records only", () => {
+    const faqResult = getFaq({ experienceId: "pattaya-sea-view-tandem" });
+    const policyResult = getPolicy({
+      experienceId: "pattaya-sea-view-tandem",
+    });
+
+    assert.equal(faqResult.found, true);
+    if (faqResult.found) {
+      assert.equal(faqResult.faqs.length, 3);
+    }
+    assert.equal(policyResult.found, true);
+    assert.deepEqual(getFaq({ experienceId: "unknown" }), { found: false });
+    assert.deepEqual(getPolicy({ experienceId: "unknown" }), { found: false });
+  });
+
+  it("does not claim media exists when the local gallery is empty", () => {
+    assert.deepEqual(
+      getMedia({ experienceId: "pattaya-sea-view-tandem" }),
+      { found: false },
+    );
+  });
+
+  it("returns only the locally sourced human contact options", () => {
+    const result = requestHuman({});
+
+    assert.equal(result.found, true);
+    if (result.found) {
+      assert.equal(result.channels.length, 2);
+      assert.equal(result.channels[0].label, "Request a call back");
+    }
+    assert.throws(() => requestHuman({ message: "please call me" }), ZodError);
+  });
+});

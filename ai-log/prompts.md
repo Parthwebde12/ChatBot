@@ -9,3 +9,5 @@ This is an unedited chronological record of user prompts relevant to the project
 5. `i said ignore superpower skill`
 6. `what we are building ? a chatbot okay`
 7. `are yu commiting to ? commit and then strt work`
+8. `move to nextr`
+9. `wait commit after each and updtae plan.md and contect.md`

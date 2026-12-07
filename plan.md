@@ -30,9 +30,9 @@ Deliver a mobile-friendly, grounded Greedy Adventures chat widget on a homepage 
   - Verify `npm run lint`, `npm run build`, and keyboard focus behavior.
   - Commit: `feat: add accessible chat widget shell`
 
-- [ ] **4. Add typed data access and grounding prompt**
+- [x] **4. Add typed data access and grounding prompt**
   - Introduce zod-validated read tools for packages, FAQs, policies, media, and human handoff plus a strict system prompt.
-  - Verify tool unit tests cover unknown records and prevent unsupported answers.
+  - Verify unit tests cover unknown records and malformed inputs; run `npm run lint` and `npm run build`.
   - Commit: `feat: add grounded content tools`
 
 - [ ] **5. Add a streaming chat route with model resilience**
@@ -86,6 +86,7 @@ Deliver a mobile-friendly, grounded Greedy Adventures chat widget on a homepage 
 
 ## Open approvals needed
 
-1. Adding Vercel AI SDK, OpenRouter provider, Zod, and test tooling (Task 5).
-2. Selecting and provisioning the database (Task 9).
-3. Any deployment that needs paid services or account access (Task 12).
+1. ~~Adding Zod for Task 4.~~ Approved and added.
+2. ~~Adding Vercel AI SDK (`ai`, `@ai-sdk/react`) and OpenRouter provider for Task 5.~~ Approved; not installed yet.
+3. Selecting and provisioning the database (Task 9).
+4. Any deployment that needs paid services or account access (Task 12).
