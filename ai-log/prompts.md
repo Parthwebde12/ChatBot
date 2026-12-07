@@ -1,32 +1,12 @@
-# Prompts
+# Chatbot UI Prompts
 
-This is an unedited chronological record of user prompts relevant to the project.
-
-1. `read agents.md and start working on projecr`
-2. `yes but go commit by commit`
-3. `also make a context.md so i can get what you have done and whats remaining make a plan.md covering the work fro 3 days and write commit message iwth each task`
-4. `ignore superopwer skill and read agents.md context.md and plan.md and strat implementing it now`
-5. `i said ignore superpower skill`
-6. `what we are building ? a chatbot okay`
-7. `are yu commiting to ? commit and then strt work`
-8. `move to nextr`
-9. `wait commit after each and updtae plan.md and contect.md`
-10. `what ar eyou doing share with me`
-11. `shorten plan.md and start ahead`
-12. `shorten plan.md now and start move ahead`
-13. `just imporv the ui first the chat icons shoyld look like ai assitant okay`
-14. `okay read agents.md and plan.md do plan 7 and 8 now`
-15. `do plan 9`
-16. `neon`
-17. `add it`
-18. `what happned ? do fast`
-19. `test and run it`
-20. `okay npw whats remaining`
-21. `do plan 10 and 11 now`
-22. `okay now do plan 12`
-23. `improve the ui the chatbot should is important`
-24. `do`
-25. `okay check and improve the ui bro its bad one make chatbox like chatgpt one`
-26. `Yes, proceed`
-27. `do documentation`
-28. `do task 13th fully fast`
+1. Redesign the existing Greedy Adventures chatbot as a polished, responsive interface inspired by ChatGPT while preserving its brand.
+2. Add a collapsible sidebar with New Chat, conversation search, recent session history, and a guest profile.
+3. Center the conversation, welcome state, and readable message stream in the main chat area.
+4. Distinguish user and assistant messages with subtle, accessible styling that uses the existing theme tokens.
+5. Render common Markdown, lists, inline code, and fenced code blocks safely without adding dependencies.
+6. Keep the auto-resizing composer at the bottom with clear focus, hover, and disabled states.
+7. Provide a light/dark theme toggle with readable contrast and consistent component colors.
+8. Keep package/media cards, date selection, explicit booking confirmation, streaming, and human handoff working.
+9. Make the chat workspace full-height on desktop and usable on mobile, with compact site navigation and footer.
+10. Restrict changes to frontend components and styling; do not change APIs, backend logic, authentication, database schemas, or business rules.

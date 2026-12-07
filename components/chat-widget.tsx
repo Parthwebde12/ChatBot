@@ -8,7 +8,7 @@ import {
   type UIMessage,
 } from "ai";
 import { useEffect, useRef, useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import type { chatTools } from "../lib/tools/ai-tools.ts";
 import packages from "../data/packages.json";
 import BookingConfirmationCard from "./booking-confirmation-card";
@@ -21,6 +21,145 @@ type ChatMessage = UIMessage<
   UIDataTypes,
   InferUITools<typeof chatTools>
 >;
+
+type ChatConversation = {
+  id: string;
+  title: string;
+  messages: ChatMessage[];
+};
+
+function getConversationTitle(messages: ChatMessage[]) {
+  const firstUserMessage = messages.find((message) => message.role === "user");
+  const textPart = firstUserMessage?.parts.find((part) => part.type === "text");
+
+  return textPart?.type === "text"
+    ? textPart.text.trim().slice(0, 48)
+    : "New chat";
+}
+
+function createConversation(
+  id: string,
+  messages: ChatMessage[],
+): ChatConversation | null {
+  if (!messages.some((message) => message.role === "user")) {
+    return null;
+  }
+
+  return {
+    id,
+    title: getConversationTitle(messages),
+    messages,
+  };
+}
+
+function renderMarkdownBlock(text: string, keyPrefix: string): ReactNode[] {
+  const lines = text.split("\n");
+  const nodes: ReactNode[] = [];
+  let lineIndex = 0;
+
+  while (lineIndex < lines.length) {
+    const line = lines[lineIndex];
+    if (!line.trim()) {
+      lineIndex += 1;
+      continue;
+    }
+
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    if (heading) {
+      const Heading = heading[1].length === 1 ? "h3" : "h4";
+      nodes.push(
+        <Heading key={`${keyPrefix}-heading-${lineIndex}`}>
+          {renderInlineMarkdown(heading[2])}
+        </Heading>,
+      );
+      lineIndex += 1;
+      continue;
+    }
+
+    const ordered = /^\s*\d+\.\s+/.test(line);
+    const listMatch = line.match(
+      ordered ? /^\s*\d+\.\s+(.+)$/ : /^\s*[-*]\s+(.+)$/,
+    );
+    if (listMatch) {
+      const items: ReactNode[] = [];
+      while (lineIndex < lines.length) {
+        const item = lines[lineIndex].match(
+          ordered ? /^\s*\d+\.\s+(.+)$/ : /^\s*[-*]\s+(.+)$/,
+        );
+        if (!item) {
+          break;
+        }
+        items.push(
+          <li key={`${keyPrefix}-item-${lineIndex}`}>
+            {renderInlineMarkdown(item[1])}
+          </li>,
+        );
+        lineIndex += 1;
+      }
+      const List = ordered ? "ol" : "ul";
+      nodes.push(<List key={`${keyPrefix}-list-${lineIndex}`}>{items}</List>);
+      continue;
+    }
+
+    const paragraph = [line];
+    lineIndex += 1;
+    while (
+      lineIndex < lines.length &&
+      lines[lineIndex].trim() &&
+      !/^(#{1,3})\s+/.test(lines[lineIndex]) &&
+      !/^\s*(?:[-*]\s+|\d+\.\s+)/.test(lines[lineIndex])
+    ) {
+      paragraph.push(lines[lineIndex]);
+      lineIndex += 1;
+    }
+    nodes.push(
+      <p key={`${keyPrefix}-paragraph-${lineIndex}`}>
+        {renderInlineMarkdown(paragraph.join("\n"))}
+      </p>,
+    );
+  }
+
+  return nodes;
+}
+
+function renderInlineMarkdown(text: string): ReactNode[] {
+  return text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, index) => {
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return <code key={index}>{part.slice(1, -1)}</code>;
+    }
+
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={index}>{part.slice(2, -2)}</strong>;
+    }
+
+    return part;
+  });
+}
+
+function AssistantText({ text }: { text: string }) {
+  return (
+    <div className="chat-markdown">
+      {text.split(/(```[\s\S]*?```)/g).map((block, index) => {
+        if (!block) {
+          return null;
+        }
+
+        if (block.startsWith("```") && block.endsWith("```")) {
+          const code = block
+            .slice(3, -3)
+            .replace(/^(?:[a-zA-Z0-9_+#.-]+)?\r?\n/, "");
+          return (
+            <pre key={index}>
+              <code>{code}</code>
+            </pre>
+          );
+        }
+
+        return renderMarkdownBlock(block, `block-${index}`);
+      })}
+    </div>
+  );
+}
 
 function AssistantIcon() {
   return (
@@ -54,6 +193,32 @@ function AssistantIcon() {
         strokeLinecap="round"
         strokeWidth="1.7"
       />
+    </svg>
+  );
+}
+
+function SidebarIcon() {
+  return (
+    <svg aria-hidden="true" className="chat-ui-icon" fill="none" viewBox="0 0 24 24">
+      <rect x="3.5" y="4" width="17" height="16" rx="2.5" stroke="currentColor" strokeWidth="1.7" />
+      <path d="M9 4v16" stroke="currentColor" strokeWidth="1.7" />
+    </svg>
+  );
+}
+
+function PlusIcon() {
+  return (
+    <svg aria-hidden="true" className="chat-ui-icon" fill="none" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg aria-hidden="true" className="chat-ui-icon" fill="none" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" strokeWidth="1.7" />
+      <path d="m15.5 15.5 4 4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
     </svg>
   );
 }
@@ -111,8 +276,13 @@ export default function ChatWidget({
 }: {
   showHeroPrompt?: boolean;
 }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
   const [draft, setDraft] = useState("");
+  const [conversations, setConversations] = useState<ChatConversation[]>([]);
+  const [activeConversationId, setActiveConversationId] = useState("current");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [selectedPackage, setSelectedPackage] = useState<
     Parameters<typeof PackageCard>[0]["packageInfo"] | null
   >(null);
@@ -120,21 +290,40 @@ export default function ChatWidget({
   const launcherRef = useRef<HTMLButtonElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
-  const { messages, sendMessage, status, error, regenerate } = useChat<ChatMessage>({
-    messages: [welcomeMessage],
-    transport: new DefaultChatTransport({ api: "/api/chat" }),
-  });
+  const {
+    messages,
+    sendMessage,
+    status,
+    error,
+    regenerate,
+    setMessages,
+    stop,
+  } = useChat<ChatMessage>({
+      messages: [welcomeMessage],
+      transport: new DefaultChatTransport({ api: "/api/chat" }),
+    });
   const isBusy = status === "submitted" || status === "streaming";
 
   useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  useEffect(() => {
     if (isOpen) {
+      if (
+        isSidebarOpen &&
+        window.matchMedia("(max-width: 700px)").matches
+      ) {
+        return;
+      }
+
       panelRef.current
         ?.querySelector<HTMLTextAreaElement>("#chat-message")
         ?.focus();
     } else {
       launcherRef.current?.focus();
     }
-  }, [isOpen]);
+  }, [isOpen, isSidebarOpen]);
 
   useEffect(() => {
     messagesRef.current?.scrollTo({ top: messagesRef.current.scrollHeight });
@@ -172,6 +361,69 @@ export default function ChatWidget({
     setSelectedPackage(null);
   }
 
+  function closeMobileSidebar() {
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      setIsSidebarOpen(false);
+    }
+  }
+
+  function startNewChat() {
+    if (isBusy) {
+      stop();
+    }
+
+    const currentConversation = createConversation(
+      activeConversationId,
+      messages,
+    );
+    if (currentConversation) {
+      setConversations((current) => [
+        currentConversation,
+        ...current.filter((item) => item.id !== activeConversationId),
+      ]);
+    }
+
+    setActiveConversationId(crypto.randomUUID());
+    setMessages([welcomeMessage]);
+    setSelectedPackage(null);
+    setDraft("");
+    setSearchQuery("");
+    closeMobileSidebar();
+  }
+
+  function openConversation(conversation: ChatConversation) {
+    if (isBusy) {
+      stop();
+    }
+
+    const currentConversation = createConversation(
+      activeConversationId,
+      messages,
+    );
+    if (currentConversation && currentConversation.id !== conversation.id) {
+      setConversations((current) => [
+        currentConversation,
+        ...current.filter((item) => item.id !== activeConversationId),
+      ]);
+    }
+
+    setActiveConversationId(conversation.id);
+    setMessages(conversation.messages);
+    setSelectedPackage(null);
+    closeMobileSidebar();
+  }
+
+  const activeConversation = createConversation(activeConversationId, messages);
+  const conversationList = activeConversation
+    ? [
+        activeConversation,
+        ...conversations.filter((item) => item.id !== activeConversationId),
+      ]
+    : conversations;
+  const filteredConversations = conversationList.filter((conversation) =>
+    conversation.title.toLowerCase().includes(searchQuery.trim().toLowerCase()),
+  );
+
   return (
     <div className="chat-controls">
       {showHeroPrompt && (
@@ -203,43 +455,136 @@ export default function ChatWidget({
 
       <section
         aria-label="Greedy Adventures chat"
-        className="chat-panel"
+        className={`chat-panel${isSidebarOpen ? "" : " chat-panel-sidebar-collapsed"}`}
         hidden={!isOpen}
         id="chat-panel"
         ref={panelRef}
       >
-        <header className="chat-header">
-          <div className="chat-header-brand">
-            <span className="chat-header-icon">
-              <AssistantIcon />
-            </span>
-            <div>
-              <p className="eyebrow">Greedy Adventures assistant</p>
-              <p className="chat-header-caption">Here for your first jump</p>
+        <aside aria-label="Chat navigation" className="chat-sidebar">
+          <div className="chat-sidebar-top">
+            <a aria-label="Greedy Adventures home" className="chat-sidebar-brand" href="#top">
+              <span className="chat-sidebar-brand-icon">
+                <AssistantIcon />
+              </span>
+              <span>Greedy Adventures</span>
+            </a>
+            <button
+              aria-label="Collapse sidebar"
+              className="chat-icon-button chat-sidebar-collapse"
+              onClick={() => setIsSidebarOpen(false)}
+              type="button"
+            >
+              <SidebarIcon />
+            </button>
+          </div>
+
+          <button className="chat-new-button" onClick={startNewChat} type="button">
+            <PlusIcon />
+            <span>New chat</span>
+          </button>
+
+          <label className="chat-search">
+            <SearchIcon />
+            <input
+              aria-label="Search conversations"
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search conversations"
+              type="search"
+              value={searchQuery}
+            />
+          </label>
+
+          <div className="chat-history">
+            <p className="chat-sidebar-label">Recent</p>
+            {filteredConversations.length > 0 ? (
+              filteredConversations.map((conversation) => (
+                <button
+                  aria-current={conversation.id === activeConversationId ? "true" : undefined}
+                  className={`chat-history-item${conversation.id === activeConversationId ? " is-active" : ""}`}
+                  key={conversation.id}
+                  onClick={() => openConversation(conversation)}
+                  type="button"
+                >
+                  {conversation.title}
+                </button>
+              ))
+            ) : (
+              <p className="chat-history-empty">
+                {searchQuery ? "No matching chats." : "Chats from this session appear here."}
+              </p>
+            )}
+          </div>
+
+          <div className="chat-sidebar-footer">
+            <button
+              aria-pressed={theme === "dark"}
+              className="chat-theme-toggle"
+              onClick={() => setTheme((current) => current === "light" ? "dark" : "light")}
+              type="button"
+            >
+              {theme === "light" ? "Dark appearance" : "Light appearance"}
+            </button>
+            <div className="chat-profile">
+              <span aria-hidden="true" className="chat-profile-avatar">G</span>
+              <span className="chat-profile-copy">
+                <strong>Guest</strong>
+                <small>This session only</small>
+              </span>
             </div>
           </div>
-          <button
-            aria-label="Close chat"
-            className="chat-close"
-            onClick={() => setIsOpen(false)}
-            type="button"
-          >
-            <CloseIcon />
-          </button>
-        </header>
+        </aside>
 
-        <div aria-live="polite" className="chat-messages" ref={messagesRef}>
+        <div className="chat-main">
+          <header className="chat-header">
+            <div className="chat-header-start">
+              <button
+                aria-expanded={isSidebarOpen}
+                aria-label={isSidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
+                className="chat-icon-button"
+                onClick={() => setIsSidebarOpen((open) => !open)}
+                type="button"
+              >
+                <SidebarIcon />
+              </button>
+              <div className="chat-header-brand">
+                <span className="chat-header-icon">
+                  <AssistantIcon />
+                </span>
+                <div>
+                  <p className="eyebrow">Greedy Adventures chatbot</p>
+                  <p className="chat-header-caption">Ask about your first jump</p>
+                </div>
+              </div>
+            </div>
+            <button
+              aria-label="Close chat"
+              className="chat-close"
+              onClick={() => setIsOpen(false)}
+              type="button"
+            >
+              <CloseIcon />
+            </button>
+          </header>
+
+          <div aria-live="polite" className="chat-messages" ref={messagesRef}>
           {messages.map((message) => (
-            <div className="chat-message-group" key={message.id}>
+            <div
+              className={`chat-message-group${message.id === "welcome" && messages.length === 1 ? " chat-welcome" : ""}`}
+              key={message.id}
+            >
               {message.parts.map((part, index) => {
                 if (part.type === "text") {
                   return (
-                    <p
+                    <div
                       className={`chat-message chat-message-${message.role}`}
                       key={`${message.id}-text-${index}`}
                     >
-                      {part.text}
-                    </p>
+                      {message.role === "assistant" ? (
+                        <AssistantText text={part.text} />
+                      ) : (
+                        part.text
+                      )}
+                    </div>
                   );
                 }
 
@@ -350,13 +695,13 @@ export default function ChatWidget({
               </button>
             </p>
           )}
-        </div>
+          </div>
 
-        <form className="chat-composer" onSubmit={handleSubmit}>
-          <label className="visually-hidden" htmlFor="chat-message">
-            Your message
-          </label>
-          <div className="chat-composer-field">
+          <form className="chat-composer" onSubmit={handleSubmit}>
+            <label className="visually-hidden" htmlFor="chat-message">
+              Your message
+            </label>
+            <div className="chat-composer-field">
             <textarea
               autoComplete="off"
               id="chat-message"
@@ -390,21 +735,22 @@ export default function ChatWidget({
             >
               <SendIcon />
             </button>
-          </div>
-          <div className="chat-composer-footer">
-            <span className="chat-composer-hint">
-              Enter to send. Shift+Enter for a new line.
-            </span>
-            <a
-              className="chat-panel-human-link"
-              href="https://greedyadventures.com/#contact"
-              rel="noreferrer"
-              target="_blank"
-            >
-              Talk to a human
-            </a>
-          </div>
-        </form>
+            </div>
+            <div className="chat-composer-footer">
+              <span className="chat-composer-hint">
+                Enter to send. Shift+Enter for a new line.
+              </span>
+              <a
+                className="chat-panel-human-link"
+                href="https://greedyadventures.com/#contact"
+                rel="noreferrer"
+                target="_blank"
+              >
+                Talk to a human
+              </a>
+            </div>
+          </form>
+        </div>
       </section>
 
       {!showHeroPrompt && (
