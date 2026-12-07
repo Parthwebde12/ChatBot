@@ -12,7 +12,7 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 - Day 1 Task 5 implementation: the chat widget streams through the Vercel AI SDK and OpenRouter. The route validates user messages, exposes only local data tools, limits model IDs to free models, and configures a fallback, retry, timeout, and friendly failures.
 - Day 2 Task 6: package results render cards with exact local prices, inclusions, and first-party Pattaya imagery; media results render first-party photos and video. Empty media is still omitted rather than replaced.
 - UI polish: the chat opens into a larger conversation panel with a centered transcript, plain assistant replies, user bubbles, and an expanding multiline composer. It fills the screen on mobile and keeps the assistant icon and human handoff visible.
-- Booking route tests cover invalid signatures, expiry and replay protection. The prompt-injection regression test currently fails because the provider request body is not exposed by the mock fetch init. Live OpenRouter streaming was verified with the configured provider.
+- Booking route tests cover invalid signatures, expiry and replay protection. The prompt-injection regression test captures the provider `Request` body and verifies assistant-supplied history is excluded while the validated user request and grounding instructions are sent. Live OpenRouter streaming was verified with the configured provider.
 - Signed, 15-minute booking proposals validate local package data and booking dates. The Confirm action now calls a separate UI-only endpoint, which re-verifies the signature and saves a proposal exactly once to Neon; free-text chat cannot reach the write path.
 - `.env.example` contains placeholders only and is tracked despite the environment-file ignore rule.
 - `AGENTS.md` is the governing project brief: local site data is the only source of truth, bookings require explicit confirmation, the UI must be accessible and native-looking, and changes need small commits and an honest `ai-log/`.
@@ -33,6 +33,6 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 
 ## Remaining work
 
-Day 3 Task 11 is complete: chat usability now includes focus management, message auto-scroll, safe-area-aware mobile sizing, and scroll containment. Task 10 remains in progress because the prompt-injection test mock needs fixing. The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.
+Day 3 Tasks 10 and 11 are complete: adversarial chat input coverage verifies untrusted assistant history is dropped, and chat usability includes focus management, message auto-scroll, safe-area-aware mobile sizing, and scroll containment. The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.
 
-Day 3 Task 12 is complete: `DEPLOYMENT.md` documents required environment variables, Neon setup and isolation, local checks, and Vercel Preview/Production release steps. Task 10 remains the next code task; Task 13 remains the handoff task.
+Day 3 Task 12 is complete: `DEPLOYMENT.md` documents required environment variables, Neon setup and isolation, local checks, and Vercel Preview/Production release steps. Task 13 remains the handoff task.
