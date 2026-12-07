@@ -1,6 +1,8 @@
 import { z } from "zod";
 import packages from "../../data/packages.json" with { type: "json" };
 
+export type PackageRecord = (typeof packages)[number];
+
 export const listPackagesInputSchema = z
   .object({
     experienceId: z.string().trim().min(1).optional(),

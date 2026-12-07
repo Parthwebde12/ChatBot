@@ -1,9 +1,23 @@
 "use client";
 
 import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport } from "ai";
+import {
+  DefaultChatTransport,
+  type InferUITools,
+  type UIDataTypes,
+  type UIMessage,
+} from "ai";
 import { useState } from "react";
 import type { FormEvent } from "react";
+import type { chatTools } from "../lib/tools/ai-tools.ts";
+import MediaCard from "./media-card";
+import PackageCard from "./package-card";
+
+type ChatMessage = UIMessage<
+  unknown,
+  UIDataTypes,
+  InferUITools<typeof chatTools>
+>;
 
 const welcomeMessage = {
   id: "welcome",
@@ -19,7 +33,7 @@ const welcomeMessage = {
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [draft, setDraft] = useState("");
-  const { messages, sendMessage, status, error, regenerate } = useChat({
+  const { messages, sendMessage, status, error, regenerate } = useChat<ChatMessage>({
     messages: [welcomeMessage],
     transport: new DefaultChatTransport({ api: "/api/chat" }),
   });
@@ -70,26 +84,79 @@ export default function ChatWidget() {
         </header>
 
         <div aria-live="polite" className="chat-messages">
-          {messages.map((message) => {
-            const text = message.parts.reduce(
-              (value, part) =>
-                part.type === "text" ? value + part.text : value,
-              "",
-            );
+          {messages.map((message) => (
+            <div className="chat-message-group" key={message.id}>
+              {message.parts.map((part, index) => {
+                if (part.type === "text") {
+                  return (
+                    <p
+                      className={`chat-message chat-message-${message.role}`}
+                      key={`${message.id}-text-${index}`}
+                    >
+                      {part.text}
+                    </p>
+                  );
+                }
 
-            if (!text) {
-              return null;
-            }
+                if (
+                  part.type === "tool-listPackages" &&
+                  part.state === "output-available" &&
+                  part.output.found
+                ) {
+                  return (
+                    <div className="chat-result-stack" key={part.toolCallId}>
+                      {part.output.packages.map((packageInfo) => (
+                        <PackageCard
+                          key={packageInfo.id}
+                          onChoose={() =>
+                            void sendMessage({
+                              text: `I'd like to choose the ${packageInfo.name} package.`,
+                            })
+                          }
+                          packageInfo={packageInfo}
+                        />
+                      ))}
+                    </div>
+                  );
+                }
 
-            return (
-              <p
-                className={`chat-message chat-message-${message.role}`}
-                key={message.id}
-              >
-                {text}
-              </p>
-            );
-          })}
+                if (
+                  part.type === "tool-getPackage" &&
+                  part.state === "output-available" &&
+                  part.output.found
+                ) {
+                  const packageInfo = part.output.package;
+                  return (
+                    <PackageCard
+                      key={part.toolCallId}
+                      onChoose={() =>
+                        void sendMessage({
+                          text: `I'd like to choose the ${packageInfo.name} package.`,
+                        })
+                      }
+                      packageInfo={packageInfo}
+                    />
+                  );
+                }
+
+                if (
+                  part.type === "tool-getMedia" &&
+                  part.state === "output-available" &&
+                  part.output.found
+                ) {
+                  return (
+                    <div className="chat-result-stack" key={part.toolCallId}>
+                      {part.output.media.map((record) => (
+                        <MediaCard key={record.id} record={record} />
+                      ))}
+                    </div>
+                  );
+                }
+
+                return null;
+              })}
+            </div>
+          ))}
           {isBusy && (
             <p className="chat-typing" role="status">
               Greedy Adventures assistant is typing...

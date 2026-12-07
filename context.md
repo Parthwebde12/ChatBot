@@ -10,8 +10,9 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 - Day 1 Task 1: sourced package, FAQ, policy, media, and contact JSON records are in `data/`. Missing media remains empty rather than being invented.
 - Day 1 Tasks 2–4: the responsive homepage, accessible chat shell, Zod-validated local data tools, and strict grounding prompt are in place.
 - Day 1 Task 5 implementation: the chat widget streams through the Vercel AI SDK and OpenRouter. The route validates user messages, exposes only local data tools, limits model IDs to free models, and configures a fallback, retry, timeout, and friendly failures.
+- Day 2 Task 6: package results render cards with exact local prices, inclusions, and first-party Pattaya imagery; media results render first-party photos and video. Empty media is still omitted rather than replaced.
 - Route and data-tool tests, lint, and production build pass. Live OpenRouter streaming has not been tested because no API key is configured.
-- Package/media result cards and all booking functionality remain unimplemented.
+- Booking proposals, date selection, explicit confirmation, and database storage remain unimplemented.
 - `.env.example` contains placeholders only and is tracked despite the environment-file ignore rule.
 - `AGENTS.md` is the governing project brief: local site data is the only source of truth, bookings require explicit confirmation, the UI must be accessible and native-looking, and changes need small commits and an honest `ai-log/`.
 
@@ -31,4 +32,4 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 
 ## Remaining work
 
-See `plan.md` for the three-day delivery sequence. Next: commit Task 5, then start Task 6 (package and media result cards). The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.
+See `plan.md` for the shortened three-day delivery sequence. Next: implement Task 7 (signed booking proposals). The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.

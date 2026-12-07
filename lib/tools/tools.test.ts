@@ -16,6 +16,10 @@ describe("grounded data tools", () => {
     if (result.found) {
       assert.equal(result.packages.length, 4);
       assert.equal(result.packages[0].price, "฿9,500 per person");
+      assert.equal(
+        result.packages[0].photoUrl,
+        "https://v2studio.greedyadventures.com/api/public/media/975b6d6d-e8dc-4dee-bb67-88a48500c9a8",
+      );
     }
   });
 
@@ -43,11 +47,19 @@ describe("grounded data tools", () => {
     assert.deepEqual(getPolicy({ experienceId: "unknown" }), { found: false });
   });
 
-  it("does not claim media exists when the local gallery is empty", () => {
-    assert.deepEqual(
-      getMedia({ experienceId: "pattaya-sea-view-tandem" }),
-      { found: false },
-    );
+  it("returns only sourced Pattaya photos and video from the local gallery", () => {
+    const result = getMedia({ experienceId: "pattaya-sea-view-tandem" });
+
+    assert.equal(result.found, true);
+    if (result.found) {
+      assert.equal(result.media.length, 1);
+      assert.equal(result.media[0].items.length, 4);
+      assert.equal(result.media[0].items[0].type, "image");
+      assert.equal(result.media[0].items[3].type, "video");
+      assert.match(result.media[0].sourceUrl, /^https:\/\/greedyadventures\.com\//);
+    }
+
+    assert.deepEqual(getMedia({ experienceId: "unknown" }), { found: false });
   });
 
   it("returns only the locally sourced human contact options", () => {

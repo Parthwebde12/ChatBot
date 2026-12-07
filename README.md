@@ -35,13 +35,17 @@ with a configured key.
 
 `data/` contains the local Greedy Adventures content snapshot. Package names,
 prices, descriptions, and inclusions on the homepage are read from this data.
-Missing photos are not replaced with stock or generated images.
+Package photos and videos point to assets on the official Greedy Adventures
+site; missing imagery is never replaced with stock or generated content.
+Choosing a package sends that selection to the assistant; it does not save a
+booking.
 
 ## What's missing
 
-- Package and media tool results are not yet rendered as cards.
 - Booking proposals, explicit booking confirmation, and database storage are
   not implemented.
+- Free OpenRouter models can be rate-limited, and the local content snapshot
+  can become stale. Payment and live availability are out of scope.
 
 The Vercel AI SDK was chosen for its native Next.js streaming and tool-calling
 support, with `@ai-sdk/react` powering the chat widget. OpenRouter provides

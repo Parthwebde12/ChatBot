@@ -6,7 +6,8 @@
     "description": "The standard tandem skydive with an instructor over the Gulf of Thailand. No video.",
     "price": "฿9,500 per person",
     "inclusions": ["Tandem jump from 13,000 feet", "Certificate", "Insurance"],
-    "photoUrl": null,
+    "photoUrl": "https://v2studio.greedyadventures.com/api/public/media/975b6d6d-e8dc-4dee-bb67-88a48500c9a8",
+    "photoAlt": "Sea View Tandem Skydive – Pattaya",
     "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
   },
   {
@@ -16,7 +17,8 @@
     "description": "The tandem skydive experience with handycam video coverage.",
     "price": "฿12,500 per person",
     "inclusions": ["Tandem jump from 13,000 feet", "Handycam video", "Certificate", "Insurance"],
-    "photoUrl": null,
+    "photoUrl": "https://v2studio.greedyadventures.com/api/public/media/975b6d6d-e8dc-4dee-bb67-88a48500c9a8",
+    "photoAlt": "Sea View Tandem Skydive – Pattaya",
     "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
   },
   {
@@ -26,7 +28,8 @@
     "description": "Tandem skydive with handycam and personal-cameraman coverage, photos and edited video.",
     "price": "฿14,000 per person",
     "inclusions": ["Tandem jump from 13,000 feet", "Handycam video", "Video from the cameraman", "Photos and Edited Video", "Personal cameraman", "Certificate", "Insurance"],
-    "photoUrl": null,
+    "photoUrl": "https://v2studio.greedyadventures.com/api/public/media/975b6d6d-e8dc-4dee-bb67-88a48500c9a8",
+    "photoAlt": "Sea View Tandem Skydive – Pattaya",
     "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
   },
   {
@@ -36,7 +39,8 @@
     "description": "Tandem skydive with two personal cameramen filming from different angles, plus handycam video, photos and edited video.",
     "price": "฿20,000 per person",
     "inclusions": ["Tandem jump from 13,000 feet", "Handycam video", "Two personal cameramen", "Video from both cameramen", "Photos and Edited Video", "Certificate", "Insurance"],
-    "photoUrl": null,
+    "photoUrl": "https://v2studio.greedyadventures.com/api/public/media/975b6d6d-e8dc-4dee-bb67-88a48500c9a8",
+    "photoAlt": "Sea View Tandem Skydive – Pattaya",
     "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
   }
 ]

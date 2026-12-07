@@ -4,7 +4,29 @@
     "experienceId": "pattaya-sea-view-tandem",
     "type": "gallery",
     "title": "Sea View Tandem Skydive – Pattaya",
-    "items": [],
+    "items": [
+      {
+        "type": "image",
+        "url": "https://v2studio.greedyadventures.com/api/public/media/975b6d6d-e8dc-4dee-bb67-88a48500c9a8",
+        "alt": "Sea View Tandem Skydive – Pattaya"
+      },
+      {
+        "type": "image",
+        "url": "https://v2studio.greedyadventures.com/api/public/media/59f566c2-41a5-4a4d-83d7-a762b432d803",
+        "alt": "Sea View Tandem Skydive – Pattaya"
+      },
+      {
+        "type": "image",
+        "url": "https://v2studio.greedyadventures.com/api/public/media/28e0ebaa-f816-4ee7-90bf-96f3498dd94e",
+        "alt": "Sea View Tandem Skydive – Pattaya"
+      },
+      {
+        "type": "video",
+        "url": "https://v2studio.greedyadventures.com/api/public/media/bc2d1004-2e30-4ce5-9d79-617c5c7a876d",
+        "posterUrl": "https://v2studio.greedyadventures.com/api/public/media/712ce8e8-5a4a-49db-9dbb-bdcfa8193b9c",
+        "alt": "Sea View Tandem Skydive – Pattaya — hero video"
+      }
+    ],
     "sourceUrl": "https://greedyadventures.com/destinations/pattaya/sea-view-tandem-skydive-pattaya"
   },
   {

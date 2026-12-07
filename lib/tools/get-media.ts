@@ -1,5 +1,41 @@
 import { z } from "zod";
-import media from "../../data/media.json" with { type: "json" };
+import mediaSnapshot from "../../data/media.json" with { type: "json" };
+
+const mediaItemSchema = z.discriminatedUnion("type", [
+  z
+    .object({
+      type: z.literal("image"),
+      url: z.string().url(),
+      alt: z.string().trim().min(1),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("video"),
+      url: z.string().url(),
+      posterUrl: z.string().url(),
+      alt: z.string().trim().min(1),
+    })
+    .strict(),
+]);
+
+const mediaSchema = z.array(
+  z
+    .object({
+      id: z.string().trim().min(1),
+      experienceId: z.string().trim().min(1).nullable(),
+      type: z.literal("gallery"),
+      title: z.string().trim().min(1),
+      items: z.array(mediaItemSchema),
+      sourceUrl: z.string().url(),
+    })
+    .strict(),
+);
+
+const media = mediaSchema.parse(mediaSnapshot);
+
+export type MediaRecord = z.infer<typeof mediaSchema>[number];
+export type MediaItem = z.infer<typeof mediaItemSchema>;
 
 export const getMediaInputSchema = z
   .object({
