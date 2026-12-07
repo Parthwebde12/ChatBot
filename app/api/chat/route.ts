@@ -1,5 +1,6 @@
 import {
   convertToModelMessages,
+  RetryError,
   stepCountIs,
   streamText,
   type UIMessage,
@@ -66,6 +67,11 @@ const errorResponse = (status: number, message: string) =>
 
 const userFacingError =
   "Something went wrong on our side. Try again, or reach the team directly.";
+
+type ProviderErrorDetails = {
+  statusCode?: number;
+  responseBody?: unknown;
+};
 
 export async function POST(request: Request) {
   const contentType = request.headers
@@ -161,8 +167,16 @@ export async function POST(request: Request) {
     },
     abortSignal: request.signal,
     onError: ({ error }) => {
+      const isRetryError = RetryError.isInstance(error);
+      const cause = isRetryError ? error.lastError : error;
+      const details = cause as ProviderErrorDetails;
+
       console.error("Chat model request failed", {
         errorName: error instanceof Error ? error.name : "UnknownError",
+        reason: isRetryError ? error.reason : undefined,
+        statusCode: details?.statusCode,
+        message: cause instanceof Error ? cause.message : String(cause),
+        responseBody: details?.responseBody,
       });
     },
   });
