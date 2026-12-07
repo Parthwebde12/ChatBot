@@ -65,4 +65,19 @@ describe("POST /api/bookings", () => {
     });
     assert.equal(replayed.status, 409);
   });
+
+  it("rejects expired proposals and never calls storage", async () => {
+    const proposal = signedProposal();
+    let writes = 0;
+    const response = await confirmBooking(request({ proposal }), {
+      verify: (input) => verifyBookingProposal(input, new Date("2026-12-07T12:16:00.000Z")),
+      save: async () => {
+        writes += 1;
+        return "created";
+      },
+    });
+
+    assert.equal(response.status, 400);
+    assert.equal(writes, 0);
+  });
 });

@@ -7,7 +7,7 @@ import {
   type UIDataTypes,
   type UIMessage,
 } from "ai";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { chatTools } from "../lib/tools/ai-tools.ts";
 import packages from "../data/packages.json";
@@ -93,11 +93,26 @@ export default function ChatWidget() {
   const [selectedPackage, setSelectedPackage] = useState<
     Parameters<typeof PackageCard>[0]["packageInfo"] | null
   >(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const messagesRef = useRef<HTMLDivElement>(null);
   const { messages, sendMessage, status, error, regenerate } = useChat<ChatMessage>({
     messages: [welcomeMessage],
     transport: new DefaultChatTransport({ api: "/api/chat" }),
   });
   const isBusy = status === "submitted" || status === "streaming";
+
+  useEffect(() => {
+    if (isOpen) {
+      panelRef.current?.querySelector<HTMLInputElement>("#chat-message")?.focus();
+    } else {
+      launcherRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    messagesRef.current?.scrollTo({ top: messagesRef.current.scrollHeight });
+  }, [messages, isBusy]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -144,6 +159,7 @@ export default function ChatWidget() {
         className="chat-panel"
         hidden={!isOpen}
         id="chat-panel"
+        ref={panelRef}
       >
         <header className="chat-header">
           <div>
@@ -160,7 +176,7 @@ export default function ChatWidget() {
           </button>
         </header>
 
-        <div aria-live="polite" className="chat-messages">
+        <div aria-live="polite" className="chat-messages" ref={messagesRef}>
           {messages.map((message) => (
             <div className="chat-message-group" key={message.id}>
               {message.parts.map((part, index) => {
@@ -327,6 +343,7 @@ export default function ChatWidget() {
         aria-expanded={isOpen}
         className="button chat-launcher"
         onClick={() => setIsOpen((open) => !open)}
+        ref={launcherRef}
         type="button"
       >
         {isOpen ? <CloseIcon /> : <AssistantIcon />}

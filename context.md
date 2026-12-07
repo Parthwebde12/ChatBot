@@ -12,7 +12,7 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 - Day 1 Task 5 implementation: the chat widget streams through the Vercel AI SDK and OpenRouter. The route validates user messages, exposes only local data tools, limits model IDs to free models, and configures a fallback, retry, timeout, and friendly failures.
 - Day 2 Task 6: package results render cards with exact local prices, inclusions, and first-party Pattaya imagery; media results render first-party photos and video. Empty media is still omitted rather than replaced.
 - UI polish: the chat launcher and assistant replies now use a consistent, simple assistant icon.
-- Route and data-tool tests, lint, and production build pass. Live OpenRouter streaming has not been tested because no API key is configured.
+- Booking route tests cover invalid signatures, expiry and replay protection. The prompt-injection regression test currently fails because the provider request body is not exposed by the mock fetch init. Live OpenRouter streaming was verified with the configured provider.
 - Signed, 15-minute booking proposals validate local package data and booking dates. The Confirm action now calls a separate UI-only endpoint, which re-verifies the signature and saves a proposal exactly once to Neon; free-text chat cannot reach the write path.
 - `.env.example` contains placeholders only and is tracked despite the environment-file ignore rule.
 - `AGENTS.md` is the governing project brief: local site data is the only source of truth, bookings require explicit confirmation, the UI must be accessible and native-looking, and changes need small commits and an honest `ai-log/`.
@@ -33,4 +33,4 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 
 ## Remaining work
 
-See `plan.md` for the shortened three-day delivery sequence. Next: implement Task 10 (grounding and adversarial tests). The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.
+Day 3 Task 11 is complete: chat usability now includes focus management, message auto-scroll, safe-area-aware mobile sizing, and scroll containment. Task 10 remains in progress because the prompt-injection test mock needs fixing. The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.
