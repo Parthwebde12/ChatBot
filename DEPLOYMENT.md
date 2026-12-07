@@ -47,10 +47,10 @@ npm run lint
 npm run build
 ```
 
-The prompt-injection regression test is currently known to fail because its
-mock does not capture the AI SDK provider request body. Fix that before using
-the test suite as a release gate. A passing build alone does not verify live
-OpenRouter or Neon credentials.
+The prompt-injection regression test captures the provider request after the
+response stream is consumed and verifies untrusted assistant history is not
+sent. The checked-in chat, booking, and data-tool tests pass. A passing test
+suite or build alone does not verify live OpenRouter or Neon credentials.
 
 ## Vercel release steps
 

@@ -33,6 +33,8 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 
 ## Remaining work
 
-Day 3 Tasks 10 and 11 are complete: adversarial chat input coverage verifies untrusted assistant history is dropped, and chat usability includes focus management, message auto-scroll, safe-area-aware mobile sizing, and scroll containment. The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.
+Day 3 Tasks 10 and 11 are complete: adversarial chat input coverage verifies untrusted assistant history is dropped, and chat usability includes focus management, message auto-scroll, safe-area-aware mobile sizing, and scroll containment.
 
-Day 3 Task 12 is complete: `DEPLOYMENT.md` documents required environment variables, Neon setup and isolation, local checks, and Vercel Preview/Production release steps. Task 13 remains the handoff task.
+Day 3 Tasks 12 and 13 are complete: `DEPLOYMENT.md` documents environment variables and Vercel/Neon setup; `README.md` documents local setup, architecture, checks, SDK choice, and known gaps. `ai-log/` contains the chronological prompt record, project notes, and `AGENTS.md` system-instruction snapshot.
+
+Remaining release work is environment-specific: configure credentials and Neon, deploy a Vercel Preview, and verify the live integrations. Free-model availability and content freshness remain known gaps; payment and live jump availability are out of scope.

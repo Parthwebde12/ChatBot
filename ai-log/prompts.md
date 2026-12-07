@@ -28,3 +28,5 @@ This is an unedited chronological record of user prompts relevant to the project
 24. `do`
 25. `okay check and improve the ui bro its bad one make chatbox like chatgpt one`
 26. `Yes, proceed`
+27. `do documentation`
+28. `do task 13th fully fast`

@@ -1,64 +1,82 @@
 # ChatBot
 
-A Next.js App Router project for a Greedy Adventures first-jump assistant.
+A Next.js App Router chatbot for Greedy Adventures. It helps first-time
+skydivers compare jump packages and start a booking using information copied
+from the site's local data snapshot.
 
-The current page includes a responsive homepage and an accessible chat widget.
-It streams grounded responses through the Vercel AI SDK and OpenRouter, using
-only the local content in `data/`.
+The chat streams through the Vercel AI SDK and OpenRouter. Package, media, FAQ,
+policy, and contact information comes only from `data/`; when information is
+missing, the assistant offers a human instead of guessing. A booking proposal
+does not save anything. Only the user's explicit Confirm action can save a
+booking.
 
-## Getting started
+## Run locally
 
-Install dependencies and start the development server:
+Use Node.js 22 or later. Install dependencies and create your local environment
+file:
 
-```bash
+```powershell
 npm ci
+Copy-Item .env.example .env.local
+```
+
+Set the placeholder values in `.env.local`, then start the app:
+
+```powershell
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). OpenRouter variables are
+needed for chat. `BOOKING_PROPOSAL_SECRET` and `DATABASE_URL` are needed to
+confirm and save bookings. See [Deployment and environment setup](DEPLOYMENT.md)
+for variable details and Vercel/Neon setup. Never commit `.env.local`.
 
-Run the available checks:
+## Checks
 
-```bash
-node --test app\api\chat\route.test.ts lib\tools\tools.test.ts
+Run the API and data-tool tests, lint, and production build:
+
+```powershell
+node --test app\api\chat\route.test.ts app\api\bookings\route.test.ts lib\tools\tools.test.ts
 npm run lint
 npm run build
 ```
 
-Copy `.env.example` to `.env.local` and set an OpenRouter API key plus two free
-model IDs ending in `:free` (or use `openrouter/free`). The route validates
-configuration, allows one free-model fallback, and returns a friendly error if
-the provider is unavailable. Set `BOOKING_PROPOSAL_SECRET` and `DATABASE_URL`
-to enable confirmed booking storage. See [Deployment and environment setup](DEPLOYMENT.md)
-for local, Vercel, and Neon configuration.
+The chat tests cover request validation, model configuration, grounding against
+prompt injection, response streaming, and friendly provider failures. Booking
+tests cover proposal validation, explicit confirmation, expiry, replay
+protection, and safe failure. Data-tool tests check locally sourced results.
 
-## Project data
+## Design and architecture
 
-`data/` contains the local Greedy Adventures content snapshot. Package names,
-prices, descriptions, and inclusions on the homepage are read from this data.
-Package photos and videos point to assets on the official Greedy Adventures
-site; missing imagery is never replaced with stock or generated content.
-Choosing a package opens a mobile-friendly date picker, then creates a signed,
-15-minute booking proposal using only the package and price in local data. The
-review card is clear that it has not saved a booking. Set
-`BOOKING_PROPOSAL_SECRET` to a random value of at least 32 characters and
-`DATABASE_URL` to the Neon connection string before enabling confirmations.
+The Vercel AI SDK (`ai`, `@ai-sdk/react`) was chosen for native Next.js
+streaming, tool calling, and its chat hook. `assistant-ui` would add a
+conversation UI layer, but this project already has a purpose-built widget and
+structured cards. CopilotKit offers a broader copilot/agent platform than this
+focused, locally grounded chat needs. OpenRouter keeps the model configurable
+through environment variables and supports the project's free-model constraint.
+
+Key locations:
+
+- `data/` — locally sourced packages, FAQs, policies, media, and contact details.
+- `lib/tools/` and `lib/prompts/` — validated data tools and grounding prompt.
+- `app/api/chat/` — validated, streaming chat route; it cannot save bookings.
+- `app/api/bookings/` and `lib/` — signed proposal verification and confirmed
+  booking storage.
+- `components/` — chat widget, package/media cards, and booking UI.
+- `ai-log/` — prompt history, project notes, and the system instructions snapshot.
+
+Package cards render prices and inclusions from the data rather than model text.
+Booking proposals are signed and expire after 15 minutes. The separate booking
+endpoint rechecks the proposal and stores it once, after the user confirms.
 
 ## What's missing
 
-- Neon must be configured with `DATABASE_URL`; without it, confirmation safely
-  fails without saving a booking.
-- The prompt-injection regression test needs its mock request-body capture fixed
-  before the test suite can serve as a release gate.
-- Free OpenRouter models can be rate-limited, and the local content snapshot
-  can become stale. Payment and live availability are out of scope.
+- Deploy a Vercel Preview and verify its environment variables and Neon
+  connection before treating it as release-ready; deployment is not performed
+  by the local setup instructions.
+- Free OpenRouter models can be rate-limited or unavailable.
+- The local site-content snapshot can become stale and needs a sourced refresh.
+- Payment processing and live jump availability are out of scope.
 
-The Vercel AI SDK was chosen for its native Next.js streaming and tool-calling
-support, with `@ai-sdk/react` powering the chat widget. OpenRouter provides
-swappable free models configured through environment variables.
-
-## Learn more
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Next.js Learn](https://nextjs.org/learn)
-- [Deploying Next.js on Vercel](https://nextjs.org/docs/app/building-your-application/deploying)
+See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment steps and
+[context.md](context.md) and [plan.md](plan.md) for project status and handoff.
