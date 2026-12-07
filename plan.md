@@ -27,4 +27,4 @@
 - [x] **13. Complete README and AI handoff log** — `docs: complete project handoff`
 - [x] **14. Redesign the chatbot workspace** — `feat: redesign chatbot workspace`
 
-**Release work not performed:** Configure environment-specific credentials and Neon, deploy a Vercel Preview, and verify live integrations. No paid services or deployment costs were initiated.
+

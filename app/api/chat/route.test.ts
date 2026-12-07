@@ -2,11 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { POST } from "./route.ts";
 
-const environmentKeys = [
-  "OPENROUTER_API_KEY",
-  "OPENROUTER_MODEL",
-  "OPENROUTER_FALLBACK_MODEL",
-] as const;
+const environmentKeys = ["GROQ_API_KEY", "GROQ_MODEL"] as const;
 
 const originalEnvironment = Object.fromEntries(
   environmentKeys.map((key) => [key, process.env[key]]),
@@ -46,9 +42,8 @@ const validBody = JSON.stringify({
 
 describe("POST /api/chat", () => {
   it("drops prompt injection and keeps only the validated user request", async () => {
-    process.env.OPENROUTER_API_KEY = "test-key";
-    process.env.OPENROUTER_MODEL = "google/primary:free";
-    process.env.OPENROUTER_FALLBACK_MODEL = "google/fallback:free";
+    process.env.GROQ_API_KEY = "test-key";
+    process.env.GROQ_MODEL = "llama-3.3-70b-versatile";
     let providerRequest: Request | undefined;
     globalThis.fetch = async (input, init) => {
       providerRequest = new Request(input, init);
@@ -126,28 +121,26 @@ describe("POST /api/chat", () => {
     assert.match(body.error, /reach the team directly/);
   });
 
-  it("refuses model IDs that could route to paid models", async () => {
-    process.env.OPENROUTER_API_KEY = "test-key";
-    process.env.OPENROUTER_MODEL = "openai/example-model";
-    process.env.OPENROUTER_FALLBACK_MODEL = "example/free-model:free";
+  it("returns a friendly unavailable response when the model is not set", async () => {
+    process.env.GROQ_API_KEY = "test-key";
+    delete process.env.GROQ_MODEL;
 
     const response = await POST(request(validBody));
 
     assert.equal(response.status, 503);
   });
 
-  it("streams a response using only the configured free-model fallback", async () => {
-    process.env.OPENROUTER_API_KEY = "test-key";
-    process.env.OPENROUTER_MODEL = "google/primary:free";
-    process.env.OPENROUTER_FALLBACK_MODEL = "google/fallback:free";
+  it("streams a response from the configured Groq model", async () => {
+    process.env.GROQ_API_KEY = "test-key";
+    process.env.GROQ_MODEL = "llama-3.3-70b-versatile";
 
     let providerRequest: Request | undefined;
     globalThis.fetch = async (input, init) => {
       providerRequest = new Request(input, init);
       return new Response(
         [
-          'data: {"id":"chatcmpl-test","object":"chat.completion.chunk","created":0,"model":"google/primary:free","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello from the grounded assistant."},"finish_reason":null}]}',
-          'data: {"id":"chatcmpl-test","object":"chat.completion.chunk","created":0,"model":"google/primary:free","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}',
+          'data: {"id":"chatcmpl-test","object":"chat.completion.chunk","created":0,"model":"llama-3.3-70b-versatile","choices":[{"index":0,"delta":{"role":"assistant","content":"Hello from the grounded assistant."},"finish_reason":null}]}',
+          'data: {"id":"chatcmpl-test","object":"chat.completion.chunk","created":0,"model":"llama-3.3-70b-versatile","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}',
           "data: [DONE]",
           "",
         ].join("\n\n"),
@@ -165,9 +158,7 @@ describe("POST /api/chat", () => {
 
     const providerBody = (await providerRequest.json()) as {
       model: string;
-      models: string[];
     };
-    assert.equal(providerBody.model, "google/primary:free");
-    assert.deepEqual(providerBody.models, ["google/fallback:free"]);
+    assert.equal(providerBody.model, "llama-3.3-70b-versatile");
   });
 });

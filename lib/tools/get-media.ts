@@ -39,7 +39,11 @@ export type MediaItem = z.infer<typeof mediaItemSchema>;
 
 export const getMediaInputSchema = z
   .object({
-    experienceId: z.string().trim().min(1).optional(),
+        experienceId: z
+      .string()
+      .trim()
+      .optional()
+      .describe("Optional exact experience ID. Omit this field to get everything."),
   })
   .strict();
 

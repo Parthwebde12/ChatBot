@@ -3,7 +3,11 @@ import faqs from "../../data/faqs.json" with { type: "json" };
 
 export const getFaqInputSchema = z
   .object({
-    experienceId: z.string().trim().min(1).optional(),
+       experienceId: z
+      .string()
+      .trim()
+      .optional()
+      .describe("Optional exact experience ID. Omit this field to get everything."),
   })
   .strict();
 

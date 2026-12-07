@@ -5,7 +5,7 @@ import {
   streamText,
   type UIMessage,
 } from "ai";
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
+import { createGroq } from "@ai-sdk/groq";
 import { z } from "zod";
 import { systemPrompt } from "../../../lib/prompts/system.ts";
 import { chatTools } from "../../../lib/tools/ai-tools.ts";
@@ -46,21 +46,10 @@ const userMessageSchema = z
   })
   .strict();
 
-const freeModelIdSchema = z
-  .string()
-  .trim()
-  .min(1)
-  .refine(
-    (modelId) => modelId === "openrouter/free" || modelId.endsWith(":free"),
-  );
-
-const configurationSchema = z
-  .object({
-    apiKey: z.string().trim().min(1),
-    model: freeModelIdSchema,
-    fallbackModel: freeModelIdSchema,
-  })
-  .refine(({ model, fallbackModel }) => model !== fallbackModel);
+const configurationSchema = z.object({
+  apiKey: z.string().trim().min(1),
+  model: z.string().trim().min(1),
+});
 
 const errorResponse = (status: number, message: string) =>
   Response.json({ error: message }, { status });
@@ -134,24 +123,20 @@ export async function POST(request: Request) {
   }
 
   const config = configurationSchema.safeParse({
-    apiKey: process.env.OPENROUTER_API_KEY,
-    model: process.env.OPENROUTER_MODEL,
-    fallbackModel: process.env.OPENROUTER_FALLBACK_MODEL,
+    apiKey: process.env.GROQ_API_KEY,
+    model: process.env.GROQ_MODEL,
   });
 
   if (!config.success) {
     return errorResponse(503, userFacingError);
   }
 
-  const openrouter = createOpenRouter({
+  const groq = createGroq({
     apiKey: config.data.apiKey,
-    compatibility: "strict",
   });
 
   const result = streamText({
-    model: openrouter(config.data.model, {
-      models: [config.data.fallbackModel],
-    }),
+    model: groq(config.data.model),
     instructions: systemPrompt,
     messages: await convertToModelMessages(userMessages.slice(-MAX_USER_TURNS)),
     tools: chatTools,
