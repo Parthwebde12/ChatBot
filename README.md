@@ -2,9 +2,9 @@
 
 A Next.js App Router project for a Greedy Adventures first-jump assistant.
 
-The current page includes a responsive homepage and an accessible chat widget
-shell. The widget shows messages, typing and error states, and a human handoff
-link, but AI replies are not connected yet.
+The current page includes a responsive homepage and an accessible chat widget.
+It streams grounded responses through the Vercel AI SDK and OpenRouter, using
+only the local content in `data/`.
 
 ## Getting started
 
@@ -20,10 +20,16 @@ Open [http://localhost:3000](http://localhost:3000).
 Run the available checks:
 
 ```bash
-node --test lib\tools\tools.test.ts
+node --test app\api\chat\route.test.ts lib\tools\tools.test.ts
 npm run lint
 npm run build
 ```
+
+Copy `.env.example` to `.env.local` and set an OpenRouter API key plus two free
+model IDs ending in `:free` (or use `openrouter/free`). The route validates
+configuration, allows one free-model fallback, and returns a friendly error if
+the provider is unavailable. Live provider streaming still needs to be checked
+with a configured key.
 
 ## Project data
 
@@ -33,16 +39,13 @@ Missing photos are not replaced with stock or generated images.
 
 ## What's missing
 
-- The widget does not yet call a model or return AI-generated answers.
-- Zod-validated tools in `lib/tools/` expose local package, FAQ, policy, media,
-  and contact data; `lib/prompts/system.ts` defines the grounding rules.
-- Streaming chat, model integration, and model resilience are planned next.
+- Package and media tool results are not yet rendered as cards.
 - Booking proposals, explicit booking confirmation, and database storage are
   not implemented.
 
-The chosen chat stack is the Vercel AI SDK with OpenRouter free models. The
-model ID will be configured through environment variables; the integration
-has not been added yet.
+The Vercel AI SDK was chosen for its native Next.js streaming and tool-calling
+support, with `@ai-sdk/react` powering the chat widget. OpenRouter provides
+swappable free models configured through environment variables.
 
 ## Learn more
 

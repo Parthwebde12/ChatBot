@@ -1,57 +1,40 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport } from "ai";
+import { useState } from "react";
 import type { FormEvent } from "react";
 
-type Message = {
-  id: number;
-  role: "assistant" | "user";
-  text: string;
+const welcomeMessage = {
+  id: "welcome",
+  role: "assistant" as const,
+  parts: [
+    {
+      type: "text" as const,
+      text: "Nervous? Good. Ask away. What would you like to know about your first jump?",
+    },
+  ],
 };
 
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [draft, setDraft] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
-  const [hasError, setHasError] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 0,
-      role: "assistant",
-      text: "Nervous? Good. Ask away. What would you like to know about your first jump?",
-    },
-  ]);
-  const nextMessageId = useRef(1);
-  const responseTimer = useRef<number | null>(null);
-
-  useEffect(
-    () => () => {
-      if (responseTimer.current !== null) {
-        window.clearTimeout(responseTimer.current);
-      }
-    },
-    [],
-  );
+  const { messages, sendMessage, status, error, regenerate } = useChat({
+    messages: [welcomeMessage],
+    transport: new DefaultChatTransport({ api: "/api/chat" }),
+  });
+  const isBusy = status === "submitted" || status === "streaming";
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = draft.trim();
 
-    if (!text || isTyping) {
+    if (!text || isBusy) {
       return;
     }
 
-    setMessages((current) => [
-      ...current,
-      { id: nextMessageId.current++, role: "user", text },
-    ]);
+    void sendMessage({ text });
     setDraft("");
-    setHasError(false);
-    setIsTyping(true);
-    responseTimer.current = window.setTimeout(() => {
-      setIsTyping(false);
-      setHasError(true);
-    }, 500);
   }
 
   return (
@@ -87,23 +70,43 @@ export default function ChatWidget() {
         </header>
 
         <div aria-live="polite" className="chat-messages">
-          {messages.map((message) => (
-            <p
-              className={`chat-message chat-message-${message.role}`}
-              key={message.id}
-            >
-              {message.text}
-            </p>
-          ))}
-          {isTyping && (
+          {messages.map((message) => {
+            const text = message.parts.reduce(
+              (value, part) =>
+                part.type === "text" ? value + part.text : value,
+              "",
+            );
+
+            if (!text) {
+              return null;
+            }
+
+            return (
+              <p
+                className={`chat-message chat-message-${message.role}`}
+                key={message.id}
+              >
+                {text}
+              </p>
+            );
+          })}
+          {isBusy && (
             <p className="chat-typing" role="status">
               Greedy Adventures assistant is typing...
             </p>
           )}
-          {hasError && (
+          {error && (
             <p className="chat-error" role="alert">
               Something went wrong on our side. Try again, or reach the team
               directly.
+              {" "}
+              <button
+                className="chat-retry"
+                onClick={() => void regenerate()}
+                type="button"
+              >
+                Try again
+              </button>
             </p>
           )}
         </div>
@@ -115,11 +118,16 @@ export default function ChatWidget() {
           <input
             autoComplete="off"
             id="chat-message"
+            maxLength={4_000}
             onChange={(event) => setDraft(event.target.value)}
             placeholder="Ask about your first jump"
             value={draft}
           />
-          <button className="button chat-send" disabled={isTyping} type="submit">
+          <button
+            className="button chat-send"
+            disabled={isBusy || !draft.trim()}
+            type="submit"
+          >
             Send
           </button>
         </form>

@@ -369,6 +369,23 @@ h1 {
   color: var(--color-text);
 }
 
+.chat-retry {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.chat-retry:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .chat-composer {
   display: flex;
   gap: 8px;

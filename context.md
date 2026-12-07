@@ -6,14 +6,14 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 
 ## Current state
 
-- The repository is a fresh Next.js 16 / React 19 / TypeScript scaffold.
-- The first content research pass has identified official pages for Pattaya packages, the homepage, pricing, and other destinations. Source URLs are being curated into the initial local snapshot.
-- No chat SDK, model provider, database, booking API, or deployment is configured.
-- Day 1 Task 1 complete: added sourced Pattaya package, FAQ, policy, media, and contact JSON records. All five files parse and all 12 records include a source URL. Package/media image URLs are `null`/empty because the page did not expose stable direct image URLs in the reviewed text.
-- Day 1 Tasks 2–4 complete: replaced the starter page with a responsive Greedy Adventures landing page, added an accessible static chat widget shell, and added Zod-validated read tools plus a strict grounding prompt.
-- The widget does not generate replies yet; Vercel AI SDK and OpenRouter dependencies are approved for Task 5 but are not installed.
-- Validation completed: six built-in Node tool tests, `npm run lint`, and `npm run build` pass.
-- `AGENTS.md` is the governing project brief. It requires local site data as the only source of truth, explicit booking confirmation, a native-looking accessible UI, small commits, and an honest `ai-log/`.
+- The app uses Next.js 16 App Router, React 19, and TypeScript.
+- Day 1 Task 1: sourced package, FAQ, policy, media, and contact JSON records are in `data/`. Missing media remains empty rather than being invented.
+- Day 1 Tasks 2–4: the responsive homepage, accessible chat shell, Zod-validated local data tools, and strict grounding prompt are in place.
+- Day 1 Task 5 implementation: the chat widget streams through the Vercel AI SDK and OpenRouter. The route validates user messages, exposes only local data tools, limits model IDs to free models, and configures a fallback, retry, timeout, and friendly failures.
+- Route and data-tool tests, lint, and production build pass. Live OpenRouter streaming has not been tested because no API key is configured.
+- Package/media result cards and all booking functionality remain unimplemented.
+- `.env.example` contains placeholders only and is tracked despite the environment-file ignore rule.
+- `AGENTS.md` is the governing project brief: local site data is the only source of truth, bookings require explicit confirmation, the UI must be accessible and native-looking, and changes need small commits and an honest `ai-log/`.
 
 ## Decisions already made
 
@@ -31,4 +31,4 @@ This project is a Next.js chat widget for Greedy Adventures. It helps first-time
 
 ## Remaining work
 
-See `plan.md` for the three-day delivery sequence. Next: Day 1 Task 5 (streaming chat route and model resilience). The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.
+See `plan.md` for the three-day delivery sequence. Next: commit Task 5, then start Task 6 (package and media result cards). The README add/add conflict was resolved by preserving its setup guidance and the project-specific ChatBot heading.

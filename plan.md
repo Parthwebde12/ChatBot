@@ -35,9 +35,9 @@ Deliver a mobile-friendly, grounded Greedy Adventures chat widget on a homepage 
   - Verify unit tests cover unknown records and malformed inputs; run `npm run lint` and `npm run build`.
   - Commit: `feat: add grounded content tools`
 
-- [ ] **5. Add a streaming chat route with model resilience**
+- [x] **5. Add a streaming chat route with model resilience**
   - Add the Vercel AI SDK/OpenRouter integration after dependency approval, including timeout, retry, fallback model, and friendly failures.
-  - Verify route tests/mocks and manual local streaming with configured environment values.
+  - Verify request validation, streaming, free-model fallback configuration, timeout/retry settings, and friendly failures. Live provider streaming remains to be checked with credentials.
   - Commit: `feat: add resilient grounded chat route`
 
 ## Day 2 — Rich content and safe booking flow
@@ -87,6 +87,6 @@ Deliver a mobile-friendly, grounded Greedy Adventures chat widget on a homepage 
 ## Open approvals needed
 
 1. ~~Adding Zod for Task 4.~~ Approved and added.
-2. ~~Adding Vercel AI SDK (`ai`, `@ai-sdk/react`) and OpenRouter provider for Task 5.~~ Approved; not installed yet.
+2. ~~Adding Vercel AI SDK (`ai`, `@ai-sdk/react`) and OpenRouter provider for Task 5.~~ Approved and installed.
 3. Selecting and provisioning the database (Task 9).
 4. Any deployment that needs paid services or account access (Task 12).
