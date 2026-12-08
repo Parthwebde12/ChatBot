@@ -1,0 +1,22 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm use 22 || (nvm install 22 && nvm use 22)
+        - node -v
+        - npm ci
+    build:
+      commands:
+        # Amplify build-time env vars do not reach the SSR runtime on their own,
+        # so write the ones the server needs into .env.production before building.
+        - env | grep -E '^(GROQ_|BOOKING_PROPOSAL_SECRET|DATABASE_URL)' >> .env.production
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+      - .next/cache/**/*
